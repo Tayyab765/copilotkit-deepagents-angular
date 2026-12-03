@@ -1,0 +1,201 @@
+{
+ "root": "angular/deepagents",
+ "savedAt": "2026-12-03",
+ "pages": [
+  {
+   "url": "/angular/deepagents",
+   "name": "Quickstart",
+   "group": "Search⌘K"
+  },
+  {
+   "url": "/angular/deepagents/build-with-agents",
+   "name": "Build with agents",
+   "group": "Search⌘K"
+  },
+  {
+   "url": "/angular/deepagents/intelligence/overview",
+   "name": "Intelligence",
+   "group": "Search⌘K"
+  },
+  {
+   "url": "/angular/deepagents/frontend-tools",
+   "name": "Frontend Tools",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/angular/deepagents/generative-ui",
+   "name": "Overview",
+   "group": "Generative UI"
+  },
+  {
+   "url": "/angular/deepagents/webmcp",
+   "name": "WebMCP",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/angular/deepagents/multi-agent/subagents",
+   "name": "Sub-agents",
+   "group": "Agent capabilities"
+  },
+  {
+   "url": "/angular/deepagents/telemetry",
+   "name": "Open-source telemetry",
+   "group": "Other > Troubleshooting"
+  },
+  {
+   "url": "/angular/deepagents/community-frameworks",
+   "name": "Community frameworks",
+   "group": "Other > Troubleshooting"
+  },
+  {
+   "url": "/angular/deepagents/prebuilt-components",
+   "name": "Prebuilt Components",
+   "group": "Basics > Chat"
+  },
+  {
+   "url": "/angular/deepagents/multimodal-attachments",
+   "name": "Multimodal Attachments",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/angular/deepagents/voice",
+   "name": "Voice",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/angular/deepagents/custom-look-and-feel/css",
+   "name": "CSS Customization",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/angular/deepagents/custom-look-and-feel/slots",
+   "name": "Slots (Subcomponents)",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/angular/deepagents/custom-look-and-feel/headless-ui",
+   "name": "Headless UI",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/angular/deepagents/prebuilt-components/copilot-threads-drawer",
+   "name": "Threads Drawer",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/angular/deepagents/headless-threads",
+   "name": "Headless Threads",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/angular/deepagents/generative-ui/a2ui",
+   "name": "A2UI",
+   "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/angular/deepagents/generative-ui/tool-based",
+   "name": "Components as Tools",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/angular/deepagents/generative-ui/tool-rendering",
+   "name": "Tool Call Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/angular/deepagents/generative-ui/mcp-apps",
+   "name": "MCP Apps",
+   "group": "Generative UI > Open-ended"
+  },
+  {
+   "url": "/angular/deepagents/generative-ui/open-generative-ui",
+   "name": "Open Generative UI",
+   "group": "Generative UI > Open-ended"
+  },
+  {
+   "url": "/angular/deepagents/shared-state",
+   "name": "Shared State",
+   "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/angular/deepagents/shared-state/agent-readonly",
+   "name": "Agent Read-Only Context",
+   "group": "Interactivity > Shared state"
+  },
+  {
+   "url": "/angular/deepagents/human-in-the-loop",
+   "name": "HITL Overview",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/angular/deepagents/human-in-the-loop/useInterrupt",
+   "name": "Pausing the Agent for Input",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/angular/deepagents/human-in-the-loop/headless",
+   "name": "Headless Interrupts",
+   "group": "Interactivity > Human-in-the-loop"
+  },
+  {
+   "url": "/angular/deepagents/backend/copilot-runtime",
+   "name": "Copilot Runtime",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/angular/deepagents/backend/runtime-endpoints",
+   "name": "Runtime HTTP endpoints",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/angular/deepagents/backend/custom-agent",
+   "name": "Use any model router",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/angular/deepagents/backend/custom-ag-ui-agent",
+   "name": "Write your own AG-UI agent",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/angular/deepagents/backend/agent-runner",
+   "name": "AgentRunner and persistence",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/angular/deepagents/backend/message-history",
+   "name": "Message history",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/angular/deepagents/backend/self-managed-agents",
+   "name": "Self-managed agents",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/angular/deepagents/backend/ag-ui",
+   "name": "Connect AG-UI agents",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/angular/deepagents/runtime-server-adapter",
+   "name": "Deploy to any runtime",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/angular/deepagents/auth",
+   "name": "Authentication",
+   "group": "Backend > Runtime"
+  },
+  {
+   "url": "/angular/deepagents/inspector",
+   "name": "Inspector",
+   "group": "Backend > Debugging"
+  },
+  {
+   "url": "/angular/deepagents/vs-code-extension",
+   "name": "VS Code Extension",
+   "group": "Backend > Debugging"
+  }
+ ]
+}

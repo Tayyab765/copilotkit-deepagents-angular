@@ -1,0 +1,108 @@
+{
+ "root": "angular/deepagents",
+ "savedAt": "2026-12-03",
+ "pages": {
+  "/angular/openai-agents-python/multi-agent/subagents": [
+   "/angular/openai-agents-python/shared-state",
+   "/angular/openai-agents-python/shared-state/streaming"
+  ],
+  "/angular/openai-agents-python/build-with-agents": [],
+  "/angular/openai-agents-python/generative-ui": [],
+  "/angular/openai-agents-python/frontend-tools": [],
+  "/angular/openai-agents-python/webmcp": [
+   "/angular/openai-agents-python/frontend-tools"
+  ],
+  "/angular/openai-agents-python": [
+   "/angular/openai-agents-python/backend/copilot-runtime",
+   "/angular/openai-agents-python/inspector",
+   "/angular/openai-agents-python/intelligence/overview"
+  ],
+  "/angular/openai-agents-python/telemetry": [],
+  "/angular/openai-agents-python/custom-look-and-feel/slots": [],
+  "/angular/openai-agents-python/custom-look-and-feel/css": [],
+  "/angular/openai-agents-python/prebuilt-components": [],
+  "/angular/openai-agents-python/custom-look-and-feel/headless-ui": [],
+  "/angular/openai-agents-python/community-frameworks": [],
+  "/angular/openai-agents-python/multimodal-attachments": [],
+  "/angular/openai-agents-python/voice": [
+   "/angular/openai-agents-python/voice"
+  ],
+  "/angular/openai-agents-python/prebuilt-components/copilot-threads-drawer": [],
+  "/angular/openai-agents-python/generative-ui/tool-based": [],
+  "/angular/openai-agents-python/generative-ui/tool-rendering": [],
+  "/angular/openai-agents-python/headless-threads": [],
+  "/angular/openai-agents-python/generative-ui/a2ui": [],
+  "/angular/openai-agents-python/generative-ui/mcp-apps": [],
+  "/angular/openai-agents-python/shared-state/agent-readonly": [],
+  "/angular/openai-agents-python/shared-state": [],
+  "/angular/openai-agents-python/human-in-the-loop": [],
+  "/angular/openai-agents-python/generative-ui/open-generative-ui": [],
+  "/angular/openai-agents-python/human-in-the-loop/useInterrupt": [],
+  "/angular/openai-agents-python/human-in-the-loop/headless": [],
+  "/angular/openai-agents-python/vs-code-extension": [
+   "/angular/openai-agents-python/troubleshooting/event-inspector"
+  ],
+  "/angular/openai-agents-python/inspector": [
+   "/angular/openai-agents-python/troubleshooting/event-inspector"
+  ],
+  "/angular/openai-agents-python/runtime-server-adapter": [
+   "/angular/openai-agents-python/intelligence/quickstart"
+  ],
+  "/angular/openai-agents-python/auth": [
+   "/angular/openai-agents-python/backend/copilot-runtime",
+   "/angular/openai-agents-python/backend/runtime-endpoints",
+   "/angular/openai-agents-python/runtime-server-adapter"
+  ],
+  "/angular/deepagents/build-with-agents": [],
+  "/angular/deepagents/webmcp": [
+   "/angular/deepagents/frontend-tools"
+  ],
+  "/angular/deepagents": [
+   "/angular/deepagents/backend/copilot-runtime",
+   "/angular/deepagents/inspector",
+   "/angular/deepagents/intelligence/overview"
+  ],
+  "/angular/deepagents/generative-ui": [],
+  "/angular/deepagents/multi-agent/subagents": [
+   "/angular/deepagents/shared-state",
+   "/angular/deepagents/shared-state/streaming"
+  ],
+  "/angular/deepagents/frontend-tools": [],
+  "/angular/deepagents/community-frameworks": [],
+  "/angular/deepagents/prebuilt-components": [],
+  "/angular/deepagents/multimodal-attachments": [],
+  "/angular/deepagents/custom-look-and-feel/css": [],
+  "/angular/deepagents/voice": [
+   "/angular/deepagents/voice"
+  ],
+  "/angular/deepagents/telemetry": [],
+  "/angular/deepagents/custom-look-and-feel/headless-ui": [],
+  "/angular/deepagents/custom-look-and-feel/slots": [],
+  "/angular/deepagents/generative-ui/tool-based": [],
+  "/angular/deepagents/headless-threads": [],
+  "/angular/deepagents/generative-ui/a2ui": [],
+  "/angular/deepagents/prebuilt-components/copilot-threads-drawer": [],
+  "/angular/deepagents/generative-ui/open-generative-ui": [],
+  "/angular/deepagents/generative-ui/mcp-apps": [],
+  "/angular/deepagents/human-in-the-loop": [],
+  "/angular/deepagents/shared-state/agent-readonly": [],
+  "/angular/deepagents/shared-state": [],
+  "/angular/deepagents/generative-ui/tool-rendering": [],
+  "/angular/deepagents/human-in-the-loop/headless": [],
+  "/angular/deepagents/auth": [
+   "/angular/deepagents/backend/copilot-runtime",
+   "/angular/deepagents/backend/runtime-endpoints",
+   "/angular/deepagents/runtime-server-adapter"
+  ],
+  "/angular/deepagents/runtime-server-adapter": [
+   "/angular/deepagents/intelligence/quickstart"
+  ],
+  "/angular/deepagents/inspector": [
+   "/angular/deepagents/troubleshooting/event-inspector"
+  ],
+  "/angular/deepagents/human-in-the-loop/useInterrupt": [],
+  "/angular/deepagents/vs-code-extension": [
+   "/angular/deepagents/troubleshooting/event-inspector"
+  ]
+ }
+}

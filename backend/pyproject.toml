@@ -1,0 +1,17 @@
+[project]
+name = "my-agent"
+version = "0.1.0"
+requires-python = ">=3.12"
+# Doc (docs.copilotkit.ai/deepagents/quickstart, "Add necessary dependencies", Python tab):
+#   uv add deepagents copilotkit langchain-openai
+dependencies = [
+    "deepagents",
+    "copilotkit",
+    "langchain-openai",
+    # ADDED: the page serves the agent with the LangGraph CLI (langgraph.json) but starts it with
+    # `npx @langchain/langgraph-cli dev`; the Python CLI's in-memory server is used here.
+    "langgraph-cli[inmem]",
+    # CHANGED: langgraph dev on Windows needs colorama for its console logs (team doc: "Have to manually
+    # add uv add colorama in backend"); Linux/CI does not.
+    "colorama; sys_platform == 'win32'",
+]
