@@ -107,6 +107,9 @@
    "reachable": "sidebar",
    "status": "✅",
    "findings": [],
+   "notes": [
+    "Note: runAgent({ agent }) fails ng serve with TS2739 because @copilotkit/angular 0.6.0 and @copilotkit/core ship different @ag-ui/client versions (1.0.2 / 1.0.5); fixed by an npm overrides pin to one @ag-ui/client (frontend-headless/package.json, CHANGED:). Doc code unchanged; team doc marks it working."
+   ],
    "links": []
   },
   {
@@ -290,7 +293,12 @@
    "docPath": "webmcp",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    4
+   ],
+   "notes": [
+    "Doc changed 2026-12-04 (drift HIGH): new \"Expose every tool\" (defaultWebMCPTools) and \"Keep one tool private\" sections. defaultWebMCPTools fails ng serve (TS2353, FINDINGS.md #4); the one-tool path still works (probe pass 2026-12-07)."
+   ],
    "links": []
   },
   {

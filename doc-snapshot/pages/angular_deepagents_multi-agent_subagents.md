@@ -2,7 +2,7 @@
 
 > Decompose work across multiple specialized agents with a visible delegation log.
 
-> **Not available for Langchain DeepAgents yet.** The code on this page comes from the showcase's `subagents` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/angular/multi-agent/subagents), [LangGraph (Python)](/angular/langgraph-python/multi-agent/subagents), [LangGraph (TypeScript)](/angular/langgraph-typescript/multi-agent/subagents).
+> **Not available for Langchain DeepAgents yet.** The code on this page comes from the showcase's `subagents` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/angular/multi-agent/subagents), [LangChain (Python)](/angular/langgraph-python/multi-agent/subagents), [LangChain (JavaScript)](/angular/langgraph-typescript/multi-agent/subagents).
 
 ## What is this? [#what-is-this]
 

@@ -3,6 +3,12 @@
 What the CopilotKit Angular + OpenAI Agents (Python) docs changed under this repo.
 Only pages that actually moved are recorded — a sync that finds everything unchanged writes nothing here at all.
 
+## 2026-12-07 (webmcp, multi-agent/subagents, generative-ui/a2ui)
+
+- multi-agent/subagents: MEDIUM structure, banner (+1 / -1)
+- generative-ui/a2ui: LOW prose (+1 / -1)
+- webmcp: HIGH code, structure (+119 / -28)
+
 ## 2026-12-03
 
 - prebuilt-components: NEW new (+106 / -0)

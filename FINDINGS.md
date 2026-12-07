@@ -21,13 +21,19 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - **Doc:** the page opens with "**Not available for Langchain DeepAgents yet.** The code on this page comes from the showcase's `subagents` demo, and Langchain DeepAgents doesn't have it yet." No Deep Agents supervisor or sub-agent code is shown. The Angular snippet calls `readDelegations(...)` and `registerRenderToolCall(subAgentRendererConfig(name))` inside a class fragment.
 - **Result:** `readDelegations`, `subAgentRendererConfig`, `SubAgentName`, `this.agentId`, `this.feature` are never defined, and there is no agent that writes `delegations`, so the live delegation log can't be built.
 
+### [WebMCP](https://docs.copilotkit.ai/angular/deepagents/webmcp)
+**#4 "Expose every tool": `defaultWebMCPTools` does not exist in `@copilotkit/angular` (doc changed 2026-12-04).**
+- **Doc:** "Set `defaultWebMCPTools` on the provider." with `src/app/app.config.ts`: `provideCopilotKit({ runtimeUrl: "/api/copilotkit", defaultWebMCPTools: true })`.
+- **Error:** `TS2353: Object literal may only specify known properties, and 'defaultWebMCPTools' does not exist in type 'CopilotKitConfig'.` (`@copilotkit/angular` 0.6.0 = npm latest; only `@copilotkit/core` 1.91.0 has the option). `ng serve` type-checks, so the app won't build with the snippet in it (kept verbatim in `frontend/doc-verbatim/webmcp/app.config.ts`).
+- **Result:** the page's "Expose one tool" path still works (probe 2026-12-07: the agent calls `searchOrders`); only the new "Expose every tool" path is blocked.
+
 ## Minor notes
 
 - Quickstart: the Angular quickstart shows no Deep Agents backend; "Connect the selected agent backend" only links the runtime guide, whose sole server is a Next.js route with no agent. The harness uses the Deep Agents quickstart's own `main.py` / `langgraph.json` and its `LangGraphAgent` (`ADDED:` / `CHANGED:` lines).
 - Quickstart: on Windows, `langgraph dev` needs `uv add colorama` in the backend (team doc).
 - Prebuilt Components: the page's `AppComponent` mounts `copilot-popup` and `copilot-sidebar` together; both launchers sit on the same spot, so "Click the popup launcher button" opens the sidebar.
 - Prebuilt Components, Headless Threads: `agentId="support"` is used without saying it must be registered in the runtime.
-- Headless UI: `this.copilotKit.core.runAgent({ agent })` fails `ng serve` with `TS2739` (`AbstractAgent` from two `@ag-ui/client` versions) on the locally locked packages; the team doc marks the page working.
+- Headless UI: `this.copilotKit.core.runAgent({ agent })` fails `ng serve` with `TS2739` (`AbstractAgent` from two `@ag-ui/client` versions: `@copilotkit/angular` 0.6.0 ships 1.0.2, `@copilotkit/core` 1.0.5) after the doc's install line; an npm `overrides` pin to one `@ag-ui/client` fixes it (harness: `frontend-headless/package.json`). The team doc marks the page working.
 - Voice: the "Voice backend setup" link opens the generic /voice page, whose backend is a Next.js route only.
 - Threads Drawer: the provider snippet needs your agent id instead of `default`; it lists threads only on an Intelligence runtime, which the page never mentions.
 - Headless Threads: the page never says the list needs a CopilotKit Intelligence runtime or where its key goes; `selectedThreadId` is never defined.
@@ -40,6 +46,8 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - Human-in-the-loop: the page never says where `ApprovalToolsService` is provided.
 - Headless Interrupts: `injectAgentStore("ticketing")` uses a `ticketing` agent that is never shown or registered (harness maps it to the quickstart agent).
 - WebMCP: `searchOrders` is never defined.
+- WebMCP: "Keep one tool private" shows React code (`DeleteOrder.tsx`, `useFrontendTool` from `@copilotkit/react-core/v2`) on the Angular page; the Angular form (`webmcp: false` on `registerFrontendTool`) is only named in a sentence. `deleteOrder` is never defined.
+- Sub-agents: the page links to /angular/deepagents/shared-state/streaming, which returns 404.
 
 ## Build-only
 
