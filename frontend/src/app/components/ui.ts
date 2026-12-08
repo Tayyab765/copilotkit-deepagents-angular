@@ -8,6 +8,7 @@ import {
   type CodeLanguage,
 } from '../lib/highlight';
 import { STATUS_LABEL, type RouteStatus } from '../lib/nav-config';
+import { tryItFor } from '../lib/try-it';
 
 @Component({
   selector: 'ui-panel',
@@ -75,6 +76,33 @@ export class Callout {
   `,
 })
 export class TryIt {}
+
+/**
+ * HARNESS: a route's whole "Try it" box: what to do, the prompt (the recorder's own, lib/try-prompts.ts) and
+ * what passes or fails (lib/try-it.ts). Renders nothing for a route with no prompt.
+ */
+@Component({
+  selector: 'ui-try-it-box',
+  imports: [TryIt],
+  template: `
+    @if (note(); as t) {
+      <ui-try-it>
+        <p class="mt-1 text-slate-700">
+          {{ t.steps ?? (t.spoken ? 'Open the demo and say:' : 'Open the demo and send:') }}
+        </p>
+        <p class="mt-1 font-mono text-[13px] text-slate-900">&ldquo;{{ t.prompt }}&rdquo;</p>
+        <p class="mt-2 text-slate-700">
+          <strong>Pass:</strong> {{ t.pass }}
+          <strong>Fail:</strong> {{ t.fail }}
+        </p>
+      </ui-try-it>
+    }
+  `,
+})
+export class TryItBox {
+  readonly route = input.required<string>();
+  protected readonly note = computed(() => tryItFor(this.route()));
+}
 
 @Component({
   selector: 'ui-status-badge',

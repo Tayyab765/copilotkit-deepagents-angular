@@ -1,0 +1,6 @@
+/* Doc: generative-ui/components, "Turn on generative UI", Angular tab (src/styles.css), verbatim. */
+@import "@copilotkit/angular/styles.css";
+
+/* HARNESS: the chat fills the demo window (the doc puts <copilot-chat /> in app-root with no layout). */
+html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+app-root { display: block; height: 100vh; }

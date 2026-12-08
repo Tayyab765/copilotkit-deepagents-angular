@@ -112,6 +112,34 @@ export const NAV: NavGroup[] = [
       { path: '/auth', hasDemo: true, title: 'Authentication', docPath: '/angular/deepagents/auth', summary: 'Authentication page, verbatim.', status: 'working' },
     ],
   },
+  // HARNESS: Frontend Tools + Generative UI pages (routes in app.routes.ts, pages/demos-genui.ts).
+  {
+    title: 'Frontend Tools & Generative UI',
+    routes: [
+      { path: '/frontend-tools', hasDemo: true, title: 'Frontend Tools', docPath: '/angular/deepagents/frontend-tools', summary: 'Frontend Tools page, verbatim.', status: 'working' },
+      { path: '/gen-ui-tool-based', hasDemo: true, title: 'Components as Tools', docPath: '/angular/deepagents/generative-ui/tool-based', summary: 'Components as Tools page, verbatim.', status: 'working' },
+      { path: '/gen-ui-tool-rendering', hasDemo: true, title: 'Tool Call Rendering', docPath: '/angular/deepagents/generative-ui/tool-rendering', summary: 'Tool Call Rendering page, verbatim.', status: 'working' },
+      { path: '/a2ui', hasDemo: true, title: 'A2UI', docPath: '/angular/deepagents/generative-ui/a2ui', summary: 'A2UI page, verbatim.', status: 'working' },
+      { path: '/mcp-apps', hasDemo: true, title: 'MCP Apps', docPath: '/angular/deepagents/generative-ui/mcp-apps', summary: 'MCP Apps page, verbatim.', status: 'working' },
+      { path: '/open-generative-ui', hasDemo: true, title: 'Open Generative UI', docPath: '/angular/deepagents/generative-ui/open-generative-ui', summary: 'Open Generative UI page, verbatim.', status: 'working' },
+    ],
+  },
+  // HARNESS: Declarative > Components and surfaces. In the Deep Agents sidebar with an Angular tab
+  // (docs.copilotkit.ai/deepagents/...); the Angular sidebar lists only A2UI under Declarative. Code in frontend-genui/.
+  {
+    title: 'Components and surfaces',
+    routes: [
+      { path: '/components', hasDemo: true, title: 'Components and surfaces', docPath: '/deepagents/generative-ui/components', summary: 'Components and surfaces page, Angular tab, verbatim.', status: 'broken', statusNote: 'FINDINGS.md #5: the Try it runtime never answers.' },
+      { path: '/components-surfaces', hasDemo: true, title: 'Surfaces', docPath: '/deepagents/generative-ui/components/surfaces', summary: 'Surfaces page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-catalogs', hasDemo: true, title: 'Catalogs', docPath: '/deepagents/generative-ui/components/catalogs', summary: 'Catalogs page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-standard-catalog', hasDemo: true, title: 'Standard catalog', docPath: '/deepagents/generative-ui/components/standard-catalog', summary: 'Standard catalog page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-state-actions', hasDemo: true, title: 'State and actions', docPath: '/deepagents/generative-ui/components/state-and-actions', summary: 'State and actions page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-theming', hasDemo: true, title: 'Theming', docPath: '/deepagents/generative-ui/components/theming', summary: 'Theming page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-transports', hasDemo: true, title: 'Transports', docPath: '/deepagents/generative-ui/components/transports', summary: 'Transports page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-markdown-mode', hasDemo: true, title: 'Markdown mode', docPath: '/deepagents/generative-ui/components/markdown-mode', summary: 'Markdown mode page, Angular tab, verbatim.', status: 'working' },
+      { path: '/components-from-a2ui', hasDemo: true, title: 'Adopt from A2UI', docPath: '/deepagents/generative-ui/components/from-a2ui', summary: 'Adopt from A2UI page, Angular tab, verbatim.', status: 'working' },
+    ],
+  },
 ];
 
 export const ALL_ROUTES: RouteMeta[] = NAV.flatMap((g) => g.routes);

@@ -14,6 +14,13 @@ import {
   runAuthPageAction,
   runCssAction,
   runFrontendToolsAction,
+  runGenUiCatalogAction,
+  runGenUiFromA2uiAction,
+  runGenUiMarkdownAction,
+  runGenUiStateActionsAction,
+  runGenUiSurfacesAction,
+  runGenUiTableAction,
+  runGenUiThemingAction,
   runHeadlessThreadsAction,
   runHeadlessUiAction,
   runHitlPageAction,
@@ -57,6 +64,16 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'multi-agent-subagents': runSubagentsPageAction,
   auth: runAuthPageAction,
   inspector: runInspectorPageAction,
+  // Declarative > Components and surfaces (frontend-genui/).
+  components: runGenUiTableAction,
+  'components-surfaces': runGenUiSurfacesAction,
+  'components-catalogs': runGenUiCatalogAction,
+  'components-standard-catalog': runGenUiTableAction,
+  'components-state-actions': runGenUiStateActionsAction,
+  'components-theming': runGenUiThemingAction,
+  'components-transports': runGenUiTableAction,
+  'components-markdown-mode': runGenUiMarkdownAction,
+  'components-from-a2ui': runGenUiFromA2uiAction,
 };
 
 export async function executePageAction(

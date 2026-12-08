@@ -1,8 +1,8 @@
 # Findings: CopilotKit docs, Deep Agents (Python) + Angular
 
-Open doc defects for https://docs.copilotkit.ai/angular/deepagents (Angular pages). Page statuses come from the team's QA document (`team-testing-doc.docx`, "Deep Agents (Angular)"); pages it does not cover were set by the owner. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
+Open doc defects for https://docs.copilotkit.ai/angular/deepagents (Angular pages). Page statuses come from the team's QA document (`team-testing-doc.docx`, "Deep Agents (Angular)"); pages it does not cover were set by the owner, except the Components and surfaces pages (Deep Agents sidebar, Angular tab), which were probed on 2026-12-08. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
-Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/core` 1.85.0), `@ag-ui/client` 1.0.4, `@angular/core` 22.1.4 · `deepagents` 0.7.44, `copilotkit` 0.1.97, `langchain-openai` 1.8.5, `langgraph` 1.2.25, `langgraph-cli[inmem]` 0.4.45 (`langgraph-api` 0.19.2), model `openai:gpt-6-luna` · Node 24.21.0, npm 11, Python 3.13 (uv 0.12) · Windows 11 · docs snapshot 2026-12-03. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
+Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/core` 1.85.0), `@ag-ui/client` 1.0.4, `@angular/core` 22.1.4 · `deepagents` 0.7.44, `copilotkit` 0.1.97, `langchain-openai` 1.8.5, `langgraph` 1.2.25, `langgraph-cli[inmem]` 0.4.45 (`langgraph-api` 0.19.2), model `openai:gpt-6-luna` · Node 24.21.0, npm 11, Python 3.13 (uv 0.12) · Windows 11 · docs snapshot 2026-12-03. Components and surfaces pages (`frontend-genui/`): `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0, `@tanstack/ai` 1.11.0, `@tanstack/ai-openai` 1.2.1, docs read 2026-12-08. CI installs npm `latest` CopilotKit / AG-UI each run (`VERSIONS.md`).
 
 ## Dev blockers (seen with `ng serve` and normal use of the page)
 
@@ -27,6 +27,13 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - **Error:** `TS2353: Object literal may only specify known properties, and 'defaultWebMCPTools' does not exist in type 'CopilotKitConfig'.` (`@copilotkit/angular` 0.6.0 = npm latest; only `@copilotkit/core` 1.91.0 has the option). `ng serve` type-checks, so the app won't build with the snippet in it (kept verbatim in `frontend/doc-verbatim/webmcp/app.config.ts`).
 - **Result:** the page's "Expose one tool" path still works (probe 2026-12-07: the agent calls `searchOrders`); only the new "Expose every tool" path is blocked.
 
+### [Components and surfaces](https://docs.copilotkit.ai/deepagents/generative-ui/components)
+**#5 The "Try it" runtime (Angular tab) never answers: `server.ts` won't start under `tsx`, and every run fails with "chat() needs a threadId".**
+- **Doc:** step 2, Angular tab: "the runtime is a small Node server next to the app. Start it with `npx tsx server.ts`", with `factory: ({ input, abortController }) => { ... return chat({ adapter: openaiText("gpt-6-luna"), messages, systemPrompts: [...], tools, abortController }); }`.
+- **Error 1:** `npx tsx server.ts` in the Angular app: `Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: No "exports" main defined in node_modules/@tanstack/ai/package.json`. `@tanstack/ai` and `@tanstack/ai-openai` export only `import`, and an Angular CLI `package.json` has no `"type": "module"`, so `tsx` loads `server.ts` as CommonJS.
+- **Error 2:** run as ESM (harness copy `frontend-genui/server.mts`, evidence only), every chat turn fails: `Agent execution failed: Error: chat() needs a threadId. Pass a non-empty string, for example the id of the conversation.` The factory never passes a `threadId` to `chat()`. The chat shows no reply and no table (2 of 2 probes, 2026-12-08).
+- **Confirmed by harness:** the page's other path ("Already have CopilotKit running? Do step 3 only ... For a LangChain Python agent, add CopilotKitMiddleware") works with the quickstart Deep Agent: `render_ui` is called and the standard components render (the eight sub-pages below).
+
 ## Minor notes
 
 - Quickstart: the Angular quickstart shows no Deep Agents backend; "Connect the selected agent backend" only links the runtime guide, whose sole server is a Next.js route with no agent. The harness uses the Deep Agents quickstart's own `main.py` / `langgraph.json` and its `LangGraphAgent` (`ADDED:` / `CHANGED:` lines).
@@ -48,6 +55,11 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - WebMCP: `searchOrders` is never defined.
 - WebMCP: "Keep one tool private" shows React code (`DeleteOrder.tsx`, `useFrontendTool` from `@copilotkit/react-core/v2`) on the Angular page; the Angular form (`webmcp: false` on `registerFrontendTool`) is only named in a sentence. `deleteOrder` is never defined.
 - Sub-agents: the page links to /angular/deepagents/shared-state/streaming, which returns 404.
+
+- Components and surfaces pages (Deep Agents sidebar, Angular tab): Catalogs, Standard catalog, Markdown mode and Adopt from A2UI use `runtimeUrl: "/api/copilotkit"`, which Angular does not serve (the Try it uses `http://localhost:8200/api/copilotkit`); their providers are `providers: [...]` fragments, and Standard catalog uses `provideCopilotKit` without importing it.
+- Surfaces: `shopUI` is imported from `./shop-ui` but shown only on the Catalogs page; `ProductRow`, `Product` and `MyFallback` are never defined; the `provideGenerativeUI({...});` snippet ends with `;`, which can't stand inside the providers array.
+- State and actions: `shopUI` is split over two `createGenerativeUI` blocks (state + bind, functions + events) that must be merged into one; `CartStore` and the `z` / `createGenerativeUI` imports are never shown; `CartState` and `CartActions` are `@Component({ /* ... */ })` with no template.
+- Adopt from A2UI: the `Airport` and `Arrow` renderers are never shown, and `z` is not imported.
 
 ## Build-only
 

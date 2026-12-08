@@ -486,3 +486,92 @@ export const runSubagentsPageAction: PageActionHandler = async (page, config, _r
   if (got && n < 3) ctx.warn(`Only ${n} delegation(s) logged (expected research, writing, critique).`);
   finish(ctx, got ? undefined : 'No delegation was logged: the supervisor never ran a sub-agent.');
 };
+
+// ---------------------------------------------------------------------------------------------
+// Declarative > Components and surfaces (frontend-genui/, :4392)
+// ---------------------------------------------------------------------------------------------
+
+/** Where generated UI renders: a chat surface, a markdown-mode surface, or a page target. */
+const GENUI_SURFACE = 'copilot-generative-ui-surface-view, copilot-generative-ui-markdown-chat-surface, [data-generative-ui-surface]';
+
+/**
+ * Sends the page prompt, waits for the reply, then waits for `expect` (a selector) to be visible. Fails with
+ * the reply text when nothing rendered, and names any rejected operation the surface shows.
+ */
+async function genUiTake(page: Page, config: { prompt: string }, ctx: ActionContext, expect: string, what: string): Promise<boolean> {
+  await sleep(2500); // the genui app bootstraps after the :4390 route forwards to :4392
+  const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 20000 });
+  const target = page.locator(expect).first();
+  const early = await target.waitFor({ state: 'visible', timeout: 90000 }).then(() => true).catch(() => false);
+  await settle(page, msgCount, ctx, 4000);
+  const shown = early || (await target.waitFor({ state: 'visible', timeout: 8000 }).then(() => true).catch(() => false));
+  if (!shown) {
+    const err = (await page.locator('[data-generative-ui-error]').first().innerText().catch(() => '')).trim();
+    finish(ctx, `${what} never rendered${err ? ` (surface error: "${err.slice(0, 140)}")` : ''}; reply: "${(await lastReply(page)).slice(0, 140)}"`);
+    return false;
+  }
+  await glideTo(page, target, 2500);
+  await sleep(2000);
+  return true;
+}
+
+/** Components and surfaces (Try it) / Standard catalog / Transports: the plans arrive as a standard table. */
+export const runGenUiTableAction: PageActionHandler = async (page, config, _root, ctx) => {
+  await genUiTake(page, config, ctx, `:is(${GENUI_SURFACE}) table`, 'A standard Table');
+};
+
+/** Catalogs: the agent renders the catalog's own ProductCard components. */
+export const runGenUiCatalogAction: PageActionHandler = async (page, config, _root, ctx) => {
+  await genUiTake(page, config, ctx, `:is(${GENUI_SURFACE}) app-product-card`, 'A ProductCard of shopUI');
+};
+
+/** Surfaces: the shoes replace the Featured Products row (the page target `featured`), not the chat. */
+export const runGenUiSurfacesAction: PageActionHandler = async (page, config, _root, ctx) => {
+  await genUiTake(page, config, ctx, 'copilot-generative-ui-surface[id="featured"] app-product-card', 'A ProductCard in the "featured" page target');
+};
+
+/** State and actions: the card shows the bound cart count; "Add to cart" runs addToCart with no agent turn. */
+export const runGenUiStateActionsAction: PageActionHandler = async (page, config, _root, ctx) => {
+  const card = 'app-product-card';
+  if (!(await genUiTake(page, config, ctx, `${card} button:has-text("Add to cart")`, 'A ProductCard with an Add to cart button'))) return;
+  const before = await page.locator(card).last().innerText().catch(() => '');
+  await glideClick(page, page.locator(`${card} button:has-text("Add to cart")`).last());
+  const cartFilled = await page
+    .waitForFunction(() => !/empty/.test(document.querySelector('[data-testid="cart"]')?.textContent ?? 'empty'), undefined, { timeout: 15000 })
+    .then(() => true)
+    .catch(() => false);
+  await sleep(1500);
+  const after = await page.locator(card).last().innerText().catch(() => '');
+  await glideTo(page, page.locator('[data-testid="cart"]'), 1500);
+  await sleep(1500);
+  if (!cartFilled) ctx.fail('Add to cart did not reach CartStore (registerGenerativeUIFunction handler never ran).');
+  else if (!/In cart:\s*[1-9]/.test(after)) ctx.fail(`The cart filled but the card's bound inCart did not update ("${before.trim()}" -> "${after.trim()}").`);
+};
+
+/** Theming: the surface carries the theme's accent variable. */
+export const runGenUiThemingAction: PageActionHandler = async (page, config, _root, ctx) => {
+  if (!(await genUiTake(page, config, ctx, `:is(${GENUI_SURFACE}) button`, 'A standard component with a button'))) return;
+  const accent = await page.evaluate(() => {
+    const el = document.querySelector('.a2ui-surface') ?? document.querySelector('[data-generative-ui-chat-surface]');
+    return el ? getComputedStyle(el).getPropertyValue('--a2ui-color-accent').trim() : '';
+  });
+  if (accent.toLowerCase() !== '#d97706') ctx.fail(`The theme's --a2ui-color-accent is not applied to the surface (got "${accent}").`);
+};
+
+/** Markdown mode: the reply holds an a2ui block rendered as a live surface with a slider. */
+export const runGenUiMarkdownAction: PageActionHandler = async (page, config, _root, ctx) => {
+  if (!(await genUiTake(page, config, ctx, `:is(${GENUI_SURFACE}) input[type="range"], :is(${GENUI_SURFACE}) [role="slider"]`, 'A slider from an a2ui block'))) return;
+  const slider = page.locator(`:is(${GENUI_SURFACE}) input[type="range"]`).first();
+  if (await slider.count()) {
+    await slider.focus().catch(() => {});
+    for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight').catch(() => {});
+    await sleep(2000);
+  }
+};
+
+/** Adopt from A2UI: the converted catalog's Airport and Arrow components render. */
+export const runGenUiFromA2uiAction: PageActionHandler = async (page, config, _root, ctx) => {
+  if (!(await genUiTake(page, config, ctx, `:is(${GENUI_SURFACE}) app-airport`, 'An Airport component'))) return;
+  if ((await page.locator('app-airport').count()) < 2) ctx.warn('Only one Airport rendered.');
+  if (!(await page.locator('app-arrow').count())) ctx.warn('No Arrow rendered between the airports.');
+};

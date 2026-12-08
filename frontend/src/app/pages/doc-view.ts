@@ -1,22 +1,23 @@
 /**
  * HARNESS: generic doc route for the guide pages (route data: title, docPath, demo,
- * sources). Shows the doc link, the demo link and the verbatim source files.
+ * sources; docPath may be a full URL for a page outside the Angular section). Shows the doc link, the demo link and the verbatim source files.
  */
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
-import { SourceCode } from '../components/ui';
+import { SourceCode, TryItBox } from '../components/ui';
 
 @Component({
   selector: 'app-doc-view',
-  imports: [RouterLink, SourceCode],
+  imports: [RouterLink, SourceCode, TryItBox],
   template: `
     <h1 class="mb-3 text-2xl font-bold">{{ data['title'] }}</h1>
     <div class="mb-6 flex gap-3 text-sm">
       <a [routerLink]="data['demo']" class="rounded-md bg-[var(--accent)] px-3 py-1.5 text-white">Open demo ↗</a>
-      <a [href]="'https://docs.copilotkit.ai/angular/deepagents/' + data['docPath']" target="_blank" rel="noreferrer" class="rounded-md border px-3 py-1.5">Doc page ↗</a>
+      <a [href]="data['docPath'].startsWith('https://') ? data['docPath'] : 'https://docs.copilotkit.ai/angular/deepagents/' + data['docPath']" target="_blank" rel="noreferrer" class="rounded-md border px-3 py-1.5">Doc page ↗</a>
     </div>
     <div class="space-y-6">
+      <ui-try-it-box [route]="path" />
       @for (src of data['sources']; track src) {
         <ui-source [path]="src" />
       }
@@ -25,4 +26,5 @@ import { SourceCode } from '../components/ui';
 })
 export default class DocView {
   protected readonly data = inject(ActivatedRoute).snapshot.data;
+  protected readonly path = inject(ActivatedRoute).snapshot.routeConfig?.path ?? '';
 }

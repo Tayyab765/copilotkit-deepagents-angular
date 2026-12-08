@@ -1,25 +1,16 @@
 import { Component } from '@angular/core';
 
 import { RouteHeader } from '../components/route-header';
-import { Callout, Panel, SourceCode, TryIt } from '../components/ui';
+import { Callout, Panel, SourceCode, TryItBox } from '../components/ui';
 
 @Component({
   selector: 'app-quickstart-page',
-  imports: [RouteHeader, Panel, Callout, TryIt, SourceCode],
+  imports: [RouteHeader, Panel, Callout, TryItBox, SourceCode],
   template: `
     <app-route-header path="/quickstart" />
 
     <div class="space-y-6">
-      <ui-try-it>
-        <p class="mt-1 text-slate-700">
-          Open the demo and send a message.
-        </p>
-        <p class="mt-2 text-slate-700">
-          <strong>Pass:</strong> the reply streams in and renders as markdown.
-          <strong>Fail:</strong> nothing streams — check the connection panel on
-          the Introduction route; one of the servers is down.
-        </p>
-      </ui-try-it>
+      <ui-try-it-box route="quickstart" />
 
       <ui-panel heading="1 · The Deep Agent (langgraph dev)">
         <p class="mb-3 text-sm text-slate-700">

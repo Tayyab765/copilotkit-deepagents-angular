@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { AppChrome } from './components/app-chrome';
+import { withTryItWelcome } from './lib/try-it';
 import { appConfig as mcpAppsConfig } from './features/mcp-apps/app.config'; // HARNESS: MCP Apps page provider, route-scoped
 import { appConfig as openGenUiConfig } from './features/open-generative-ui/app.config'; // HARNESS: Open Generative UI page provider, route-scoped
 
@@ -9,7 +10,7 @@ import { appConfig as openGenUiConfig } from './features/open-generative-ui/app.
  * so a demo can be screen-recorded with no page furniture. Paths here mirror
  * `src/app/lib/nav-config.ts`.
  */
-export const routes: Routes = [
+export const routes: Routes = withTryItWelcome([
   // Chrome-free IDE Simulator.
   // HARNESS: demo routes for WebMCP, Authentication, Sub-agents, Native generative UI.
   // HARNESS: Shared State / HITL / interrupt / WebMCP / Sub-agents demos.
@@ -57,6 +58,17 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/demos').then((m) => m.SharedStateDemo),
   },
 
+  // HARNESS: Declarative > Components and surfaces pages run in frontend-genui/ (ng serve :4392), one root
+  // provideGenerativeUI per page; these routes only forward there.
+  { path: 'components/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-surfaces/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-catalogs/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-standard-catalog/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-state-actions/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-theming/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-transports/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-markdown-mode/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
+  { path: 'components-from-a2ui/demo', loadComponent: () => import('./pages/demos-genui').then((m) => m.GenUiComponentsDemo) },
   // Doc routes, inside the sidebar chrome.
   {
     path: '',
@@ -87,8 +99,18 @@ export const routes: Routes = [
       { path: 'a2ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'A2UI', docPath: 'generative-ui/a2ui', demo: '/a2ui/demo', sources: ['src/app/features/a2ui/a2ui-chat.component.ts'] } },
       { path: 'mcp-apps', loadComponent: () => import('./pages/doc-view'), data: { title: 'MCP Apps', docPath: 'generative-ui/mcp-apps', demo: '/mcp-apps/demo', sources: ['src/app/features/mcp-apps/app.config.ts'] } },
       { path: 'open-generative-ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'Open Generative UI', docPath: 'generative-ui/open-generative-ui', demo: '/open-generative-ui/demo', sources: ['src/app/features/open-generative-ui/app.config.ts'] } },
+      // HARNESS: Components and surfaces pages (docs.copilotkit.ai/deepagents/..., Angular tab), code in frontend-genui/.
+      { path: 'components', loadComponent: () => import('./pages/doc-view'), data: { title: 'Components and surfaces', docPath: 'https://docs.copilotkit.ai/deepagents/generative-ui/components', demo: '/components/demo', sources: ['../frontend-genui/src/app/pages/components/app.config.ts', '../frontend-genui/src/app/pages/components/app.ts', '../frontend-genui/server.ts'] } },
+      { path: 'components-surfaces', loadComponent: () => import('./pages/doc-view'), data: { title: 'Surfaces', docPath: 'https://docs.copilotkit.ai/deepagents/generative-ui/components/surfaces', demo: '/components-surfaces/demo', sources: ['../frontend-genui/src/app/pages/surfaces/featured-products.component.ts', '../frontend-genui/src/app/pages/surfaces/app.config.ts', '../frontend-genui/src/app/pages/surfaces/product-row.component.ts', '../frontend-genui/src/app/pages/surfaces/app.ts'] } },
+      { path: 'components-catalogs', loadComponent: () => import('./pages/doc-view'), data: { title: 'Catalogs', docPath: 'https://docs.copilotkit.ai/deepagents/generative-ui/components/catalogs', demo: '/components-catalogs/demo', sources: ['../frontend-genui/src/app/pages/catalogs/shop-ui.ts', '../frontend-genui/src/app/pages/catalogs/app.config.ts', '../frontend-genui/deepagents-server.ts'] } },
+      { path: 'components-standard-catalog', loadComponent: () => import('./pages/doc-view'), data: { title: 'Standard catalog', docPath: 'https://docs.copilotkit.ai/deepagents/generative-ui/components/standard-catalog', demo: '/components-standard-catalog/demo', sources: ['../frontend-genui/src/app/pages/standard-catalog/app.config.ts', '../frontend-genui/deepagents-server.ts'] } },
+      { path: 'components-state-actions', loadComponent: () => import('./pages/doc-view'), data: { title: 'State and actions', docPath: 'https://docs.copilotkit.ai/deepagents/generative-ui/components/state-and-actions', demo: '/components-state-actions/demo', sources: ['../frontend-genui/src/app/pages/state-and-actions/shop-ui.ts', '../frontend-genui/src/app/pages/state-and-actions/product-card.component.ts', '../frontend-genui/src/app/pages/state-and-actions/cart-state.component.ts', '../frontend-genui/src/app/pages/state-and-actions/cart-actions.component.ts', '../frontend-genui/src/app/pages/state-and-actions/cart.store.ts', '../frontend-genui/src/app/pages/state-and-actions/app.ts'] } },
+      { path: 'components-theming', loadComponent: () => import('./pages/doc-view'), data: { title: 'Theming', docPath: 'https://docs.copilotkit.ai/deepagents/generative-ui/components/theming', demo: '/components-theming/demo', sources: ['../frontend-genui/src/app/pages/theming/app.config.ts', '../frontend-genui/deepagents-server.ts'] } },
+      { path: 'components-transports', loadComponent: () => import('./pages/doc-view'), data: { title: 'Transports', docPath: 'https://docs.copilotkit.ai/deepagents/generative-ui/components/transports', demo: '/components-transports/demo', sources: ['../frontend-genui/src/app/pages/transports/app.config.ts', '../frontend-genui/deepagents-server.ts'] } },
+      { path: 'components-markdown-mode', loadComponent: () => import('./pages/doc-view'), data: { title: 'Markdown mode', docPath: 'https://docs.copilotkit.ai/deepagents/generative-ui/components/markdown-mode', demo: '/components-markdown-mode/demo', sources: ['../frontend-genui/src/app/pages/markdown-mode/app.config.ts', '../frontend-genui/deepagents-server.ts'] } },
+      { path: 'components-from-a2ui', loadComponent: () => import('./pages/doc-view'), data: { title: 'Adopt from A2UI', docPath: 'https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui', demo: '/components-from-a2ui/demo', sources: ['../frontend-genui/src/app/pages/from-a2ui/app-ui.ts', '../frontend-genui/src/app/pages/from-a2ui/app.config.ts', '../frontend-genui/src/app/pages/from-a2ui/flight-components.ts', '../frontend-genui/deepagents-server.ts'] } },
       { path: 'status', loadComponent: () => import('./pages/status') },
       { path: '**', redirectTo: '' },
     ],
   },
-];
+]); // HARNESS: each demo's prompt shown in its empty chat (lib/try-it.ts)

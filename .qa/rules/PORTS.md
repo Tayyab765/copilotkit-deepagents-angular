@@ -206,5 +206,8 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8611 | Agent Spec agent server (backend/main.py), one AG-UI path per page agent |
 | copilotkit-deepagents-angular (`deepagents/angular`) | 4390 | frontend (ng serve) |
 |  | 4391 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 4392 | ng serve for frontend-genui/ (Components and surfaces pages) |
 |  | 8620 | Copilot Runtime (frontend/server.ts, LangGraphAgent), /threads mount |
 |  | 8621 | Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent |
+|  | 8622 | frontend-genui/server.ts, the Components page's Try it runtime (BuiltInAgent, verbatim) |
+|  | 8623 | frontend-genui/deepagents-server.ts (LangGraphAgent) for the Components and surfaces sub-pages |

@@ -54,3 +54,16 @@ export class McpAppsDemo {}
   template: `<app-demo-frame backTo="/" heading="Open Generative UI"><app-open-gen-ui-chat /></app-demo-frame>`,
 })
 export class OpenGenerativeUiDemo {}
+
+// HARNESS: the Declarative > Components and surfaces pages need their own root provideGenerativeUI each (the
+// doc: "must be in the root providers"), so they run in frontend-genui/ (ng serve :4392), one page per URL.
+// This route only forwards to the same path there.
+@Component({
+  selector: 'app-genui-components-demo',
+  template: ``,
+})
+export class GenUiComponentsDemo {
+  constructor() {
+    if (typeof window !== 'undefined') window.location.replace(`http://localhost:4392${window.location.pathname}`);
+  }
+}

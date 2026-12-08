@@ -16,7 +16,7 @@
  "testedContext": {
   "os": "Microsoft Windows 11 Home",
   "packageManager": "npm 11 (Node 24.21.0)",
-  "statusSource": "team-testing-doc.docx (Deep Agents (Angular)); Voice, MCP Apps, Open Generative UI, Sub-agents set by the owner"
+  "statusSource": "team-testing-doc.docx (Deep Agents (Angular)); Voice, MCP Apps, Open Generative UI, Sub-agents set by the owner; Components and surfaces pages (Deep Agents sidebar, Angular tab, frontend-genui/: @copilotkit/angular 0.7.0, @copilotkit/runtime 1.91.0) probed 2026-12-08, two runs each"
  },
  "pages": [
   {
@@ -342,6 +342,138 @@
    "status": "✅",
    "findings": [],
    "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)",
+   "links": []
+  },
+  {
+   "id": "components",
+   "label": "Components and surfaces",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": false,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    5
+   ],
+   "notes": [
+    "Issue: the Try it runtime never answers: `npx tsx server.ts` fails in an Angular app (@tanstack/ai is ESM-only), and run as ESM every turn fails with \"chat() needs a threadId\" (2/2 probes).",
+    "In the Deep Agents sidebar (Generative UI > Declarative > Components and surfaces) with an Angular tab; the Angular sidebar lists only A2UI under Declarative, and /angular/deepagents/generative-ui/components redirects to the overview."
+   ],
+   "links": []
+  },
+  {
+   "id": "components-surfaces",
+   "label": "Surfaces",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/surfaces",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: shopUI comes from the Catalogs page; ProductRow, Product and MyFallback are never defined (ADDED)."
+   ],
+   "links": []
+  },
+  {
+   "id": "components-catalogs",
+   "label": "Catalogs",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/catalogs",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: runtimeUrl \"/api/copilotkit\" changed to the Deep Agents runtime; providers shown as a fragment."
+   ],
+   "links": []
+  },
+  {
+   "id": "components-standard-catalog",
+   "label": "Standard catalog",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/standard-catalog",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: provideCopilotKit is not imported in the snippet."
+   ],
+   "links": []
+  },
+  {
+   "id": "components-state-actions",
+   "label": "State and actions",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/state-and-actions",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: works once the two shopUI blocks are merged; CartStore and the imports are not shown (ADDED)."
+   ],
+   "links": []
+  },
+  {
+   "id": "components-theming",
+   "label": "Theming",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/theming",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "components-transports",
+   "label": "Transports",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/transports",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "components-markdown-mode",
+   "label": "Markdown mode",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/markdown-mode",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "components-from-a2ui",
+   "label": "Adopt from A2UI",
+   "kind": "guide",
+   "group": "Components and surfaces",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Note: the Airport and Arrow renderers are not shown on the page (ADDED)."
+   ],
    "links": []
   }
  ]
