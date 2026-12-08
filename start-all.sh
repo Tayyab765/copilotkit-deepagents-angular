@@ -6,7 +6,7 @@
 #   4391 ng serve for frontend-headless/ (Headless UI page only, so a compile error there can't break the others)
 #   4392 ng serve for frontend-genui/ (Declarative > Components and surfaces pages, one root provideGenerativeUI per page)
 #   8622 frontend-genui/server.ts: the Components page's Try it runtime, verbatim (doc: 8200; fails to start, FINDINGS.md #5)
-#   8623 frontend-genui/deepagents-server.ts: LangGraphAgent runtime for the Components and surfaces sub-pages
+#   8623 frontend-genui/deepagents-server.ts: LangGraphAgent runtime for every Components and surfaces page (GENUI_GAP_FIX=1: the recommended fix, FINDINGS.md #6)
 # Keys: backend/.env (OPENAI_API_KEY), frontend/.env.intelligence (CPK_INTELLIGENCE_API_KEY); see .env.example.
 cd "$(dirname "$0")"
 mkdir -p logs

@@ -126,7 +126,7 @@ const NOTES: Record<string, TryItNote> = {
   },
   components: {
     pass: 'the plans arrive as a standard table in the chat.',
-    fail: 'no reply or no table (FINDINGS.md #5: the Try it runtime fails every run).',
+    fail: 'the agent asks which product you mean and no table renders (FINDINGS.md #6; the fix is GENUI_GAP_FIX=1 on the Deep Agents runtime).',
   },
   'components-surfaces': {
     pass: 'the shoes replace the Featured Products row as product cards, outside the chat.',

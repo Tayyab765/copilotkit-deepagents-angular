@@ -68,8 +68,10 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8411 | agent server (backend/agent_server.py, AG2) |
 | copilotkit-agno-angular (`agno/angular`) | 4320 | frontend (ng serve) |
 |  | 4321 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 4322 | ng serve for frontend-genui/ (Components and surfaces pages) |
 |  | 8420 | Copilot Runtime (frontend/server.ts), /threads mount |
 |  | 8421 | agent server (backend/agent_server.py, Agno) |
+|  | 8422 | frontend-genui/agno-server.ts (HttpAgent on the Agno agent) for the Components and surfaces pages |
 | copilotkit-google-adk-vue (`google-adk/vue`) | 5150 | frontend (Vite) |
 |  | 8500 | runtime (my-copilot-app/server.runtime.ts, one runtime per path prefix) |
 |  | 8501 | ADK quickstart agent (backend/main.py) |
@@ -209,5 +211,5 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 4392 | ng serve for frontend-genui/ (Components and surfaces pages) |
 |  | 8620 | Copilot Runtime (frontend/server.ts, LangGraphAgent), /threads mount |
 |  | 8621 | Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent |
-|  | 8622 | frontend-genui/server.ts, the Components page's Try it runtime (BuiltInAgent, verbatim) |
-|  | 8623 | frontend-genui/deepagents-server.ts (LangGraphAgent) for the Components and surfaces sub-pages |
+|  | 8622 | frontend-genui/server.ts, step 2 of the Components page (BuiltInAgent, verbatim; evidence for FINDINGS.md #5) |
+|  | 8623 | frontend-genui/deepagents-server.ts (LangGraphAgent) for every Components and surfaces page (GENUI_GAP_FIX=1 turns on the recommended fix for FINDINGS.md #6) |

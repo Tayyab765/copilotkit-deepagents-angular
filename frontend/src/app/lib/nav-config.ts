@@ -129,7 +129,7 @@ export const NAV: NavGroup[] = [
   {
     title: 'Components and surfaces',
     routes: [
-      { path: '/components', hasDemo: true, title: 'Components and surfaces', docPath: '/deepagents/generative-ui/components', summary: 'Components and surfaces page, Angular tab, verbatim.', status: 'broken', statusNote: 'FINDINGS.md #5: the Try it runtime never answers.' },
+      { path: '/components', hasDemo: true, title: 'Components and surfaces', docPath: '/deepagents/generative-ui/components', summary: 'Components and surfaces page, Angular tab, verbatim.', status: 'broken', statusNote: 'FINDINGS.md #6: on the Deep Agents runtime render_ui renders nothing (the agent asks a question); #5: the Try it runtime never answers.' },
       { path: '/components-surfaces', hasDemo: true, title: 'Surfaces', docPath: '/deepagents/generative-ui/components/surfaces', summary: 'Surfaces page, Angular tab, verbatim.', status: 'working' },
       { path: '/components-catalogs', hasDemo: true, title: 'Catalogs', docPath: '/deepagents/generative-ui/components/catalogs', summary: 'Catalogs page, Angular tab, verbatim.', status: 'working' },
       { path: '/components-standard-catalog', hasDemo: true, title: 'Standard catalog', docPath: '/deepagents/generative-ui/components/standard-catalog', summary: 'Standard catalog page, Angular tab, verbatim.', status: 'working' },
