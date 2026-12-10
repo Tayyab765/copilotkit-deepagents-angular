@@ -7,14 +7,14 @@
  * Agents quickstart's LangGraphAgent, graph `sample_agent`, whose agent already has CopilotKitMiddleware),
  * with nothing added for generative UI. Its own process only because frontend/ pins an older
  * @copilotkit/runtime and enables the A2UI middleware; this one is the latest runtime a new reader installs.
- * Ports: 8623 (harness), langgraph dev 8621 (Deep Agents doc: 8123).
+ * Ports: 8633 (harness), langgraph dev 8631 (Deep Agents doc: 8123).
  */
 import { createServer } from "node:http";
 import { CopilotRuntime, InMemoryAgentRunner } from "@copilotkit/runtime/v2";
 import { createCopilotNodeListener } from "@copilotkit/runtime/v2/node";
 import { LangGraphAgent } from "@copilotkit/runtime/langgraph"; // Deep Agents quickstart, Deep Agent tab
 
-const deploymentUrl = process.env["LANGGRAPH_DEPLOYMENT_URL"] || "http://localhost:8621"; // CHANGED: 8621 (doc: 8123)
+const deploymentUrl = process.env["LANGGRAPH_DEPLOYMENT_URL"] || "http://localhost:8631"; // CHANGED: 8631 (doc: 8123)
 
 // CHANGED: registered as `default` (the id <copilot-chat /> uses; Deep Agents doc: sample_agent)
 const deepAgent = new LangGraphAgent({
@@ -62,7 +62,7 @@ const runtime = new CopilotRuntime({
   runner: new InMemoryAgentRunner(),
 });
 
-const port = Number(process.env["PORT"] ?? 8623); // CHANGED: harness port 8623
+const port = Number(process.env["PORT"] ?? 8633); // CHANGED: harness port 8633
 createServer(createCopilotNodeListener({ runtime, basePath: "/api/copilotkit", cors: true })).listen(port, () => {
   console.log(`Deep Agents Copilot Runtime listening at http://localhost:${port}/api/copilotkit`);
 });

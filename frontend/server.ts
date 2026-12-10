@@ -5,7 +5,7 @@
  * Shape: the Node listener from @copilotkit/runtime/v2/node (standalone Angular quickstart), with the
  * Deep Agents quickstart's `LangGraphAgent` (docs.copilotkit.ai/deepagents/quickstart, "Setup Copilot
  * Runtime", Deep Agent tab) pointed at `langgraph dev` in ../backend (graph `sample_agent`).
- * Ports: runtime 8620 (doc: 8200), langgraph dev 8621 (doc: 8123). Override with PORT /
+ * Ports: runtime 8630 (doc: 8200), langgraph dev 8631 (doc: 8123). Override with PORT /
  * LANGGRAPH_DEPLOYMENT_URL. `support` and the other page agent names resolve to the same graph so doc
  * snippets with agentId="support" run verbatim.
  */
@@ -19,7 +19,7 @@ import { createTranscriptionService } from "./lib/transcription-service"; // CHA
 
 // Deep Agents quickstart, "Setup Copilot Runtime", Deep Agent tab: the LangGraphAgent options, verbatim.
 const deploymentUrl =
-  process.env["LANGGRAPH_DEPLOYMENT_URL"] || "http://localhost:8621"; // CHANGED: langgraph dev on 8621 (doc: 8123)
+  process.env["LANGGRAPH_DEPLOYMENT_URL"] || "http://localhost:8631"; // CHANGED: langgraph dev on 8631 (doc: 8123)
 const deepAgent = () => // CHANGED: one fresh instance per registered name
   new LangGraphAgent({
     deploymentUrl,
@@ -47,7 +47,7 @@ const runtime = new CopilotRuntime({
 });
 // quickstart : copilot runtime end
 
-const port = Number(process.env["PORT"] ?? 8620); // CHANGED: runtime port 8620 (doc uses 8200; harness port)
+const port = Number(process.env["PORT"] ?? 8630); // CHANGED: runtime port 8630 (doc uses 8200; harness port)
 
 // quickstart : create copilot node listener start
 const copilotListener = createCopilotNodeListener({

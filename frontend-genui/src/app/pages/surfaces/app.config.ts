@@ -9,7 +9,7 @@ import { MyFallback } from "./my-fallback.component"; // ADDED
 
 export const appConfig: ApplicationConfig = { // ADDED
   providers: [
-    provideCopilotKit({ runtimeUrl: "http://localhost:8623/api/copilotkit" }), // CHANGED: Deep Agents runtime on 8623
+    provideCopilotKit({ runtimeUrl: "http://localhost:8633/api/copilotkit" }), // CHANGED: Deep Agents runtime on 8633
     provideGenerativeUI({
       ui: shopUI,
       onError: (info) => console.warn(info.kind, info.surfaceId, info.error.message),

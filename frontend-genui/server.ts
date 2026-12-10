@@ -36,6 +36,6 @@ const runtime = new CopilotRuntime({
 
 createServer(
   createCopilotNodeListener({ runtime, basePath: "/api/copilotkit", cors: true }),
-).listen(8622, () => { // CHANGED: harness port 8622 (doc: 8200)
-  console.log("Copilot Runtime listening at http://localhost:8622/api/copilotkit"); // CHANGED: 8622 (doc: 8200)
+).listen(8632, () => { // CHANGED: harness port 8632 (doc: 8200)
+  console.log("Copilot Runtime listening at http://localhost:8632/api/copilotkit"); // CHANGED: 8632 (doc: 8200)
 });

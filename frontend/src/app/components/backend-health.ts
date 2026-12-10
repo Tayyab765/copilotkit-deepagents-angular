@@ -74,7 +74,7 @@ export class BackendHealth {
   protected readonly probes = signal<Probe[]>([
     {
       label: 'Copilot Runtime',
-      url: 'http://localhost:8620/api/copilotkit/info',
+      url: 'http://localhost:8630/api/copilotkit/info',
       hint: 'Start it with: npm run runtime',
       ok: null,
       detail: '',
@@ -83,7 +83,7 @@ export class BackendHealth {
       // langgraph dev answers GET /ok: the
       // reachability signal that the agent server (langgraph dev, backend/langgraph.json) is up.
       label: 'Agent server',
-      url: 'http://localhost:8621/ok',
+      url: 'http://localhost:8631/ok',
       hint: 'Start it with: bash start-all.sh',
       ok: null,
       detail: '',

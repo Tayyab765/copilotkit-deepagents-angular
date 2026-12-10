@@ -16,7 +16,7 @@ import { Callout, Panel, SourceCode, TryItBox } from '../components/ui';
         <p class="mb-3 text-sm text-slate-700">
           The Angular quickstart shows no Deep Agents backend, so this is the
           Deep Agents quickstart's own agent and <code>langgraph.json</code>,
-          verbatim, served by <code>langgraph dev</code> on 8621 (FINDINGS.md #1).
+          verbatim, served by <code>langgraph dev</code> on 8631 (FINDINGS.md #1).
         </p>
         <ui-source path="../backend/main.py" />
         <ui-source path="../backend/langgraph.json" />
@@ -49,7 +49,7 @@ import { Callout, Panel, SourceCode, TryItBox } from '../components/ui';
       </ui-panel>
 
       <ui-callout title="Verify the runtime before blaming the frontend">
-        <code>http://localhost:8620/api/copilotkit/info</code> should list the
+        <code>http://localhost:8630/api/copilotkit/info</code> should list the
         registered agents. The Introduction route probes exactly that.
       </ui-callout>
     </div>

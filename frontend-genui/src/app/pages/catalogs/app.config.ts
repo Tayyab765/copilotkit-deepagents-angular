@@ -7,7 +7,7 @@ import { shopUI } from "./shop-ui"; // ADDED
 
 export const appConfig: ApplicationConfig = { // ADDED
   providers: [
-    provideCopilotKit({ runtimeUrl: "http://localhost:8623/api/copilotkit" }), // CHANGED: Deep Agents runtime on 8623 (doc: "/api/copilotkit", which Angular does not serve)
+    provideCopilotKit({ runtimeUrl: "http://localhost:8633/api/copilotkit" }), // CHANGED: Deep Agents runtime on 8633 (doc: "/api/copilotkit", which Angular does not serve)
     provideGenerativeUI({ ui: shopUI }),
   ],
 };

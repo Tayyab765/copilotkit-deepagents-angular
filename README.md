@@ -5,8 +5,8 @@ QA harness for https://docs.copilotkit.ai/angular/deepagents. Every reachable do
 ## Layout
 
 ```
-backend/            Deep Agents (Python) served by `langgraph dev` (8621): main.py, langgraph.json (the Deep Agents quickstart agent)
-frontend/           Angular 22 app (ng serve, 4390), one route per doc page; Copilot Runtime frontend/server.ts (8620)
+backend/            Deep Agents (Python) served by `langgraph dev` (8631): main.py, langgraph.json (the Deep Agents quickstart agent)
+frontend/           Angular 22 app (ng serve, 4390), one route per doc page; Copilot Runtime frontend/server.ts (8630)
 frontend/doc-verbatim/  doc snippets kept as published that don't compile, outside src/ so the other pages build
 frontend-headless/  the Headless UI page alone (ng serve, 4391), so a compile error there cannot break the other pages
 autorecorder/       clip recorder (config/pages.config.ts, actions/); films only ✅ pages

@@ -8,7 +8,7 @@ import { provideGenerativeUI, standardUI } from "@copilotkit/angular/generative-
 
 export const appConfig: ApplicationConfig = { // ADDED
   providers: [
-    provideCopilotKit({ runtimeUrl: "http://localhost:8623/api/copilotkit" }), // ADDED: Deep Agents runtime on 8623
+    provideCopilotKit({ runtimeUrl: "http://localhost:8633/api/copilotkit" }), // ADDED: Deep Agents runtime on 8633
     provideGenerativeUI({ ui: standardUI }),
   ],
 };
