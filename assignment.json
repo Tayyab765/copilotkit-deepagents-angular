@@ -293,11 +293,10 @@
    "docPath": "webmcp",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [
-    4
-   ],
+   "findings": [],
    "notes": [
-    "Doc changed 2026-12-04 (drift HIGH): new \"Expose every tool\" (defaultWebMCPTools) and \"Keep one tool private\" sections. defaultWebMCPTools fails ng serve (TS2353, FINDINGS.md #4); the one-tool path still works (probe pass 2026-12-07)."
+    "#4 resolved 2026-12-11: @copilotkit/angular 0.7.0 (npm latest) has defaultWebMCPTools on CopilotKitConfig.",
+    "Doc rewritten 2026-12-11 (drift HIGH): \"Add webmcp: true\" now uses webmcp: true (was annotations/readOnlyHint), core webmcp.ts likewise, deleteOrder snippet shortened; harness updated verbatim."
    ],
    "links": []
   },

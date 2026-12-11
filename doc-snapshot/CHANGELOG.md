@@ -3,6 +3,10 @@
 What the CopilotKit Angular + OpenAI Agents (Python) docs changed under this repo.
 Only pages that actually moved are recorded — a sync that finds everything unchanged writes nothing here at all.
 
+## 2026-12-11 (webmcp)
+
+- webmcp: HIGH code, structure (+113 / -127)
+
 ## 2026-12-08 (https://docs.copilotkit.ai/deepagents/generative-ui/components, https://docs.copilotkit.ai/deepagents/generative-ui/components/surfaces, https://docs.copilotkit.ai/deepagents/generative-ui/components/catalogs, https://docs.copilotkit.ai/deepagents/generative-ui/components/standard-catalog, https://docs.copilotkit.ai/deepagents/generative-ui/components/state-and-actions, https://docs.copilotkit.ai/deepagents/generative-ui/components/theming, https://docs.copilotkit.ai/deepagents/generative-ui/components/transports, https://docs.copilotkit.ai/deepagents/generative-ui/components/markdown-mode, https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui)
 
 - https://docs.copilotkit.ai/deepagents/generative-ui/components/standard-catalog: NEW new (+235 / -0)

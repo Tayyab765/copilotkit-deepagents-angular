@@ -22,7 +22,7 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - **Result:** `readDelegations`, `subAgentRendererConfig`, `SubAgentName`, `this.agentId`, `this.feature` are never defined, and there is no agent that writes `delegations`, so the live delegation log can't be built.
 
 ### [WebMCP](https://docs.copilotkit.ai/angular/deepagents/webmcp)
-**#4 "Expose every tool": `defaultWebMCPTools` does not exist in `@copilotkit/angular` (doc changed 2026-12-04).**
+**#4 (resolved 2026-12-11) "Expose every tool": `defaultWebMCPTools` does not exist in `@copilotkit/angular` (doc changed 2026-12-04).** `@copilotkit/angular` 0.7.0 (npm latest on 2026-12-11) has `defaultWebMCPTools` on `CopilotKitConfig`; the finding is closed.
 - **Doc:** "Set `defaultWebMCPTools` on the provider." with `src/app/app.config.ts`: `provideCopilotKit({ runtimeUrl: "/api/copilotkit", defaultWebMCPTools: true })`.
 - **Error:** `TS2353: Object literal may only specify known properties, and 'defaultWebMCPTools' does not exist in type 'CopilotKitConfig'.` (`@copilotkit/angular` 0.6.0 = npm latest; only `@copilotkit/core` 1.91.0 has the option). `ng serve` type-checks, so the app won't build with the snippet in it (kept verbatim in `frontend/doc-verbatim/webmcp/app.config.ts`).
 - **Result:** the page's "Expose one tool" path still works (probe 2026-12-07: the agent calls `searchOrders`); only the new "Expose every tool" path is blocked.
@@ -60,7 +60,7 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - Human-in-the-loop: the page never says where `ApprovalToolsService` is provided.
 - Headless Interrupts: `injectAgentStore("ticketing")` uses a `ticketing` agent that is never shown or registered (harness maps it to the quickstart agent).
 - WebMCP: `searchOrders` is never defined.
-- WebMCP: "Keep one tool private" shows React code (`DeleteOrder.tsx`, `useFrontendTool` from `@copilotkit/react-core/v2`) on the Angular page; the Angular form (`webmcp: false` on `registerFrontendTool`) is only named in a sentence. `deleteOrder` is never defined.
+- WebMCP: "Expose every tool" (page rewritten 2026-12-11) shows the `webmcp: false` example as a React-style `useFrontendTool({...})` call on the Angular page; Angular has `registerFrontendTool`. `deleteOrder` is never defined.
 - Sub-agents: the page links to /angular/deepagents/shared-state/streaming, which returns 404.
 
 - Components and surfaces pages (Deep Agents sidebar, Angular tab): Catalogs, Standard catalog, Markdown mode and Adopt from A2UI use `runtimeUrl: "/api/copilotkit"`, which Angular does not serve (the Try it uses `http://localhost:8200/api/copilotkit`); their providers are `providers: [...]` fragments, and Standard catalog uses `provideCopilotKit` without importing it.
