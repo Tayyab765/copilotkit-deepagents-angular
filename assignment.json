@@ -222,12 +222,12 @@
    "child": true,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     1
    ],
    "notes": [
-    "Issue: Not Working (team doc)."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "links": []
   },
@@ -263,12 +263,12 @@
    "child": true,
    "docPath": "human-in-the-loop/useInterrupt",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     2
    ],
    "notes": [
-    "Issue: Issue (team doc): no Deep Agents backend that pauses is shown, so injectInterrupt(\"default\") never fires."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "links": []
   },
@@ -351,13 +351,13 @@
    "child": false,
    "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     5,
     6
    ],
    "notes": [
-    "Issue: on the Deep Agents path (\"Do step 3 only\", the quickstart Deep Agent with CopilotKitMiddleware) render_ui renders nothing: the agent answers the page's prompt with a clarifying question (3/3 probes). Recommended fix in frontend-genui/deepagents-server.ts (GENUI_GAP_FIX=1, off by default): table renders 2/2.",
+    "Team doc (2026-12-20): ✅ Working (was ❌).",
     "Step 2's Try it runtime (BuiltInAgent, server.ts) never answers either: `npx tsx server.ts` fails in an Angular app (@tanstack/ai is ESM-only), and run as ESM every turn fails with \"chat() needs a threadId\" (2/2 probes).",
     "In the Deep Agents sidebar (Generative UI > Declarative > Components and surfaces) with an Angular tab; the Angular sidebar lists only A2UI under Declarative, and /angular/deepagents/generative-ui/components redirects to the overview."
    ],
