@@ -1,17 +1,9 @@
-// human in the loop : ticket approval start
-/**
- * "Handle an interrupt from the store", verbatim.
- * https://docs.copilotkit.ai/angular/deepagents/human-in-the-loop/headless
- *
- * Verbatim, agent id "ticketing" included. HARNESS: no page registers a "ticketing" agent or shows a
- * backend that emits an interrupt; frontend/server.ts maps "ticketing" to the quickstart agent.
- */
-
-import { Component } from '@angular/core';
-import { injectAgentStore } from '@copilotkit/angular';
+// Doc, verbatim: https://docs.copilotkit.ai/angular/deepagents/human-in-the-loop/headless
+import { Component } from "@angular/core";
+import { injectAgentStore } from "@copilotkit/angular";
 
 @Component({
-  selector: 'app-ticket-approval',
+  selector: "app-ticket-approval",
   template: `
     @let interrupts = store().interruptController;
 
@@ -27,6 +19,5 @@ import { injectAgentStore } from '@copilotkit/angular';
   `,
 })
 export class TicketApprovalComponent {
-  protected readonly store = injectAgentStore('ticketing');
+  protected readonly store = injectAgentStore("ticketing");
 }
-// human in the loop : ticket approval end

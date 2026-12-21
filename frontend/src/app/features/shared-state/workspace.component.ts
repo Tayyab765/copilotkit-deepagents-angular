@@ -5,21 +5,21 @@
  * https://docs.copilotkit.ai/angular/deepagents/shared-state
  */
 
-import { Component, computed } from '@angular/core';
-import { injectAgentStore } from '@copilotkit/angular';
+import { Component, computed } from "@angular/core";
+import { injectAgentStore } from "@copilotkit/angular";
 
 type WorkspaceState = {
   notes: string[];
-  priority: 'low' | 'normal' | 'high';
+  priority: "low" | "normal" | "high";
 };
 
 const EMPTY_STATE: WorkspaceState = {
   notes: [],
-  priority: 'normal',
+  priority: "normal",
 };
 
 @Component({
-  selector: 'app-workspace',
+  selector: "app-workspace",
   template: `
     <p>Priority: {{ state().priority }}</p>
     <ul>
@@ -33,12 +33,12 @@ const EMPTY_STATE: WorkspaceState = {
   `,
 })
 export class WorkspaceComponent {
-  readonly store = injectAgentStore('default');
+  readonly store = injectAgentStore("default");
   readonly state = computed(
     () => (this.store().state() as WorkspaceState | undefined) ?? EMPTY_STATE,
   );
 
-  protected setPriority(priority: WorkspaceState['priority']): void {
+  protected setPriority(priority: WorkspaceState["priority"]): void {
     const agent = this.store().agent;
     const current = (agent.state as WorkspaceState | undefined) ?? EMPTY_STATE;
     agent.setState({ ...current, priority });

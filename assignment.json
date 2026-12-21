@@ -222,12 +222,12 @@
    "child": true,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     1
    ],
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: after \"Mark high priority\" the agent does not know the priority; the page shows no backend step for the state (probe 2026-12-21, two runs; status set by the owner, team doc 2026-12-20 said ✅)."
    ],
    "links": []
   },
@@ -263,12 +263,12 @@
    "child": true,
    "docPath": "human-in-the-loop/useInterrupt",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     2
    ],
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: the interrupt panel never appears; the page shows no backend agent that pauses (probe 2026-12-21, two runs; status set by the owner, team doc 2026-12-20 said ✅)."
    ],
    "links": []
   },
@@ -280,8 +280,13 @@
    "child": true,
    "docPath": "human-in-the-loop/headless",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [
+    7
+   ],
+   "notes": [
+    "Issue: the approval UI never appears; the page shows no backend agent that interrupts and never defines `ticketing` (probe 2026-12-21, two runs; status set by the owner)."
+   ],
    "links": []
   },
   {

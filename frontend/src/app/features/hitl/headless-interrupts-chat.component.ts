@@ -1,7 +1,7 @@
 /**
  * HARNESS: Headless Interrupts demo. The page's TicketApprovalComponent (verbatim, agent "ticketing")
- * above a chat on the same agent. The page shows no chat and no backend; "ticketing" is the harness
- * interrupt agent registered in frontend/server.ts.
+ * above a chat on the same agent. The page shows no chat and no backend: frontend/server.ts maps
+ * "ticketing" to the quickstart agent, which never interrupts (FINDINGS.md #7).
  * https://docs.copilotkit.ai/angular/deepagents/human-in-the-loop/headless
  */
 import { Component } from '@angular/core';

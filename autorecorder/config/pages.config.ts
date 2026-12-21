@@ -279,7 +279,7 @@ export const PAGES = definePages([
     route: 'use-interrupt',
     ideFile: 'frontend/src/app/features/hitl/interrupt-panel.component.ts',
     startLine: 1,
-    endLine: 88,
+    endLine: 50,
     extraTabs: [AGENT],
     prompt: 'Please ship the v2 release.',
   },
@@ -291,7 +291,7 @@ export const PAGES = definePages([
     route: 'headless-interrupts',
     ideFile: 'frontend/src/app/features/hitl/ticket-approval.component.ts',
     startLine: 1,
-    endLine: 33,
+    endLine: 23,
     extraTabs: [
       { ...RUNTIME, startLine: 15, endLine: 45 },
     ],

@@ -7,14 +7,20 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 ## Dev blockers (seen with `ng serve` and normal use of the page)
 
 ### [Shared State](https://docs.copilotkit.ai/angular/deepagents/shared-state)
-**#1 Shared state does not work as documented (team doc: ❌ Not Working).**
+**#1 The agent never sees the shared state: the page leaves out the backend steps.**
 - **Doc:** "Click **Mark high priority**, then ask the agent for the current priority. It answers \"high\"." The page shows only the Angular side (`injectAgentStore` + `agent.setState`); no Deep Agents state schema or backend step is shown.
-- **Result (team doc):** Not Working.
+- **Result:** the panel shows "Priority: high" after the click, but the agent does not answer "high" (probe 2026-12-21, two runs): "Which priority do you mean—such as a task or ticket priority, or a setting in a particular app?" The panel's priority is blank after the reply.
+- **Missing steps:** the Deep Agents page (https://docs.copilotkit.ai/deepagents/shared-state) says to declare the field in a state schema and list it in `CopilotKitMiddleware(expose_state=[...])`; without the list "the model answers as if the UI had written nothing". The Angular page neither says this nor links there.
 
 ### [Pausing the Agent for Input](https://docs.copilotkit.ai/angular/deepagents/human-in-the-loop/useInterrupt)
-**#2 No Deep Agents backend that pauses is shown (team doc: ❌ Issue).**
+**#2 No Deep Agents backend that pauses is shown.**
 - **Doc:** "When the backend agent pauses for input" and `injectInterrupt<ReviewRequest>("default")`; no backend that calls `interrupt()` is given, and the payload shape (`title` / `choices`) is never defined.
-- **Result (team doc):** Issue: the quickstart's `default` Deep Agent never interrupts, so nothing appears.
+- **Result:** with the snippet verbatim, the panel never appears (probe 2026-12-21, two runs): the quickstart's `default` Deep Agent never interrupts and just answers in text ("Which project and release target should I use").
+
+### [Headless Interrupts](https://docs.copilotkit.ai/angular/deepagents/human-in-the-loop/headless)
+**#7 No Deep Agents backend that emits an interrupt is shown, and the `ticketing` agent is never defined.**
+- **Doc:** "When the backend agent emits an AG-UI interrupt, the agent store already holds the pending decision" and `injectAgentStore("ticketing")`; no page shows or registers a `ticketing` agent, or a backend that interrupts.
+- **Result:** with the snippet verbatim and `ticketing` mapped to the quickstart agent, the approval section never appears (probe 2026-12-21, two runs): the agent answers in text ("I can’t deploy TCK-42 from this chat").
 
 ### [Sub-agents](https://docs.copilotkit.ai/angular/deepagents/multi-agent/subagents)
 **#3 "Not available for Langchain DeepAgents yet": no backend, and the Angular snippet is a fragment.**
@@ -58,7 +64,6 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - MCP Apps: only `provideMCPApps()` is shown; the MCP server and the runtime `mcpApps` config are the reader's own.
 - MCP Apps, Open Generative UI: `runtimeUrl: "/api/copilotkit"` assumes a same-origin runtime the Angular setup doesn't have.
 - Human-in-the-loop: the page never says where `ApprovalToolsService` is provided.
-- Headless Interrupts: `injectAgentStore("ticketing")` uses a `ticketing` agent that is never shown or registered (harness maps it to the quickstart agent).
 - WebMCP: `searchOrders` is never defined.
 - WebMCP: "Expose every tool" (page rewritten 2026-12-11) shows the `webmcp: false` example as a React-style `useFrontendTool({...})` call on the Angular page; Angular has `registerFrontendTool`. `deleteOrder` is never defined.
 - Sub-agents: the page links to /angular/deepagents/shared-state/streaming, which returns 404.
