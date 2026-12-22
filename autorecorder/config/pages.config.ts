@@ -197,13 +197,13 @@ export const PAGES = definePages([
     videoName: 'A2ui',
     docPath: 'generative-ui/a2ui',
     route: 'a2ui',
-    ideFile: 'frontend/doc-verbatim/a2ui/app.config.ts',
+    ideFile: 'frontend/src/app/features/a2ui/app.config.ts',
     startLine: 1,
-    endLine: 7,
+    endLine: 22,
     extraTabs: [
+      { filePath: 'frontend/src/app/features/a2ui/a2ui-catalog.ts', startLine: 1, endLine: 26 },
+      { filePath: 'frontend/src/app/features/a2ui/a2ui-catalog-components.ts', startLine: 1, endLine: 30 },
       { filePath: 'frontend/doc-verbatim/a2ui/a2ui-definitions.ts', startLine: 1, endLine: 16 },
-      { filePath: 'frontend/doc-verbatim/a2ui/a2ui-catalog.ts', startLine: 1, endLine: 11 },
-      { filePath: 'frontend/src/app/app.config.ts', startLine: 1, endLine: 50 },
     ],
     prompt: 'Show me a flight from SFO to JFK on United for $320 using one of your catalog components.',
     waitAfterPromptMs: 3000,
@@ -364,6 +364,7 @@ export const PAGES = definePages([
     endLine: 15,
     extraTabs: [{ filePath: 'frontend-genui/src/app/pages/components/app.ts', startLine: 1, endLine: 11 }, { filePath: 'frontend-genui/deepagents-server.ts', startLine: 1, endLine: 68 }, { ...AGENT, endLine: 18 }, { filePath: 'frontend-genui/src/styles.css', startLine: 1, endLine: 6 }],
     prompt: 'Compare the Starter, Team, and Enterprise plans in a table',
+    prompts: ['Compare the Starter, Team, and Enterprise plans in a table', 'Compare the Basic, Pro, and Premium plans in a table'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -378,6 +379,7 @@ export const PAGES = definePages([
     endLine: 26,
     extraTabs: [{ filePath: 'frontend-genui/src/app/pages/surfaces/app.config.ts', startLine: 1, endLine: 21 }, { filePath: 'frontend-genui/src/app/pages/catalogs/shop-ui.ts', startLine: 1, endLine: 61 }, { filePath: 'frontend-genui/src/app/pages/surfaces/product-row.component.ts', startLine: 1, endLine: 21 }, { filePath: 'frontend-genui/src/app/pages/surfaces/app.ts', startLine: 1, endLine: 26 }],
     prompt: 'Show me three cheap running shoes in the featured row: Road Lite $49, Trail Dash $59, Daily Pace $39 (image https://picsum.photos/seed/shoe/200).',
+    prompts: ['Show me three cheap running shoes in the featured row: Road Lite $49, Trail Dash $59, Daily Pace $39 (image https://picsum.photos/seed/shoe/200).', 'Show me two hiking boots in the featured row: SummitPro $129, RidgeLite $99 (image https://picsum.photos/seed/boot/200).'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -392,6 +394,7 @@ export const PAGES = definePages([
     endLine: 61,
     extraTabs: [{ filePath: 'frontend-genui/src/app/pages/catalogs/app.config.ts', startLine: 1, endLine: 13 }, { filePath: 'frontend-genui/deepagents-server.ts', startLine: 1, endLine: 68 }, { ...AGENT, endLine: 18 }],
     prompt: 'Show these running shoes as product cards in a product grid: Road Lite $49, Trail Dash $59, Daily Pace $39 (image https://picsum.photos/seed/shoe/200).',
+    prompts: ['Show these running shoes as product cards in a product grid: Road Lite $49, Trail Dash $59, Daily Pace $39 (image https://picsum.photos/seed/shoe/200).', 'Show these hiking boots as product cards in a product grid: SummitPro $129, RidgeLite $99 (image https://picsum.photos/seed/boot/200).'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -406,6 +409,7 @@ export const PAGES = definePages([
     endLine: 12,
     extraTabs: [{ filePath: 'frontend-genui/deepagents-server.ts', startLine: 1, endLine: 68 }, { ...AGENT, endLine: 18 }],
     prompt: 'Compare the Starter ($9/month, 1 user), Team ($29/month, 10 users), and Enterprise ($99/month, unlimited users) plans in a table',
+    prompts: ['Compare the Starter ($9/month, 1 user), Team ($29/month, 10 users), and Enterprise ($99/month, unlimited users) plans in a table', 'Compare the Basic ($15/month, 2 users), Pro ($45/month, 8 users), and Premium ($120/month, 30 users) plans in a table'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -420,6 +424,7 @@ export const PAGES = definePages([
     endLine: 34,
     extraTabs: [{ filePath: 'frontend-genui/src/app/pages/state-and-actions/product-card.component.ts', startLine: 1, endLine: 34 }, { filePath: 'frontend-genui/src/app/pages/state-and-actions/cart-state.component.ts', startLine: 1, endLine: 15 }, { filePath: 'frontend-genui/src/app/pages/state-and-actions/cart-actions.component.ts', startLine: 1, endLine: 18 }, { filePath: 'frontend-genui/src/app/pages/state-and-actions/cart.store.ts', startLine: 1, endLine: 17 }],
     prompt: 'Show me a product card for the Trail Runner shoe, product id trail-runner.',
+    prompts: ['Show me a product card for the Trail Runner shoe, product id trail-runner.', 'Show me a product card for the Summit Hiker boot, product id summit-hiker.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -434,6 +439,7 @@ export const PAGES = definePages([
     endLine: 20,
     extraTabs: [{ filePath: 'frontend-genui/deepagents-server.ts', startLine: 1, endLine: 68 }],
     prompt: 'Show a card with a one-line pitch for our Pro plan ($29/month) and an Upgrade button.',
+    prompts: ['Show a card with a one-line pitch for our Pro plan ($29/month) and an Upgrade button.', 'Show a card with a one-line pitch for our Team plan ($49/month) and a Subscribe button.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -448,6 +454,7 @@ export const PAGES = definePages([
     endLine: 14,
     extraTabs: [{ filePath: 'frontend-genui/deepagents-server.ts', startLine: 1, endLine: 68 }, { ...AGENT, endLine: 18 }],
     prompt: 'Compare the Starter ($9/month, 1 user), Team ($29/month, 10 users), and Enterprise ($99/month, unlimited users) plans in a table',
+    prompts: ['Compare the Starter ($9/month, 1 user), Team ($29/month, 10 users), and Enterprise ($99/month, unlimited users) plans in a table', 'Compare the Basic ($15/month, 2 users), Pro ($45/month, 8 users), and Premium ($120/month, 30 users) plans in a table'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -462,6 +469,7 @@ export const PAGES = definePages([
     endLine: 12,
     extraTabs: [{ filePath: 'frontend-genui/deepagents-server.ts', startLine: 1, endLine: 68 }, { ...AGENT, endLine: 18 }],
     prompt: 'Give me a plan estimator I can play with: a slider for the number of seats at $29 per seat per month, and the monthly price.',
+    prompts: ['Give me a plan estimator I can play with: a slider for the number of seats at $29 per seat per month, and the monthly price.', 'Give me a storage estimator I can play with: a slider for the gigabytes of storage at $0.10 per GB per month, and the monthly price.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -476,6 +484,7 @@ export const PAGES = definePages([
     endLine: 21,
     extraTabs: [{ filePath: 'frontend-genui/src/app/pages/from-a2ui/app.config.ts', startLine: 1, endLine: 13 }, { filePath: 'frontend-genui/src/app/pages/from-a2ui/flight-components.ts', startLine: 1, endLine: 15 }],
     prompt: 'Show my flight from SFO (San Francisco) to JFK (New York) with Airport components and an Arrow between them.',
+    prompts: ['Show my flight from SFO (San Francisco) to JFK (New York) with Airport components and an Arrow between them.', 'Show my flight from LAX (Los Angeles) to ORD (Chicago) with Airport components and an Arrow between them.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },

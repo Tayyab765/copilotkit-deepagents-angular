@@ -306,7 +306,7 @@ export const runToolRenderingAction: PageActionHandler = async (page, config, _r
   finish(ctx, broken ? `The weather card's tool result is not weather: "${result.slice(0, 100)}" (/api/weather is never provided by the page, so fetch gets the app's index.html).` : undefined);
 };
 
-/** A2UI: ask for a catalog component; A2UI stays off without the never-defined catalog. */
+/** A2UI: ask for a catalog component; the page's catalog (basic catalog included) renders an A2UI surface. */
 export const runA2uiAction: PageActionHandler = async (page, config, _root, ctx) => {
   const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
   await settle(page, msgCount, ctx);
@@ -315,7 +315,7 @@ export const runA2uiAction: PageActionHandler = async (page, config, _root, ctx)
   const reply = await lastReply(page);
   if (reply) await glideTo(page, lastMessage(page), 2500);
   await sleep(1500);
-  finish(ctx, rendered ? undefined : `No A2UI surface rendered, the agent answered in text: "${reply.slice(0, 120)}". The page's productCatalog is never defined, and without a catalog "A2UI stays off".`);
+  finish(ctx, rendered ? undefined : `No A2UI surface rendered, the agent answered in text: "${reply.slice(0, 120)}".`);
 };
 
 /** MCP Apps: provideMCPApps() alone; the page gives no MCP server, so no app resource can come back. */
@@ -495,19 +495,29 @@ export const runSubagentsPageAction: PageActionHandler = async (page, config, _r
 const GENUI_SURFACE = 'copilot-generative-ui-surface-view, copilot-generative-ui-markdown-chat-surface, [data-generative-ui-surface]';
 
 /**
- * Sends the page prompt, waits for the reply, then waits for `expect` (a selector) to be visible. Fails with
- * the reply text when nothing rendered, and names any rejected operation the surface shows.
+ * Sends the page prompt, waits for the reply, then waits for `expect` (a selector) to be visible. When the
+ * first question rendered nothing, asks a second, similar one (`prompts[1]` in the page config), once; never
+ * when the first one rendered. Fails with the reply text when nothing rendered, and names any rejected
+ * operation the surface shows.
  */
-async function genUiTake(page: Page, config: { prompt: string }, ctx: ActionContext, expect: string, what: string): Promise<boolean> {
+async function genUiTake(page: Page, config: { prompt: string; prompts?: string[] }, ctx: ActionContext, expect: string, what: string): Promise<boolean> {
   await sleep(2500); // the genui app bootstraps after the :4390 route forwards to :4392
-  const msgCount = await sendPrompt(page, config.prompt, { timeoutMs: 20000 });
   const target = page.locator(expect).first();
-  const early = await target.waitFor({ state: 'visible', timeout: 90000 }).then(() => true).catch(() => false);
-  await settle(page, msgCount, ctx, 4000);
-  const shown = early || (await target.waitFor({ state: 'visible', timeout: 8000 }).then(() => true).catch(() => false));
+  const ask = async (prompt: string): Promise<boolean> => {
+    const msgCount = await sendPrompt(page, prompt, { timeoutMs: 20000 });
+    const early = await target.waitFor({ state: 'visible', timeout: 90000 }).then(() => true).catch(() => false);
+    await settle(page, msgCount, ctx, 4000);
+    return early || (await target.waitFor({ state: 'visible', timeout: 8000 }).then(() => true).catch(() => false));
+  };
+  let shown = await ask(config.prompt);
+  const fallback = config.prompts?.[1];
+  if (!shown && fallback) {
+    await sleep(2000);
+    shown = await ask(fallback);
+  }
   if (!shown) {
     const err = (await page.locator('[data-generative-ui-error]').first().innerText().catch(() => '')).trim();
-    finish(ctx, `${what} never rendered${err ? ` (surface error: "${err.slice(0, 140)}")` : ''}; reply: "${(await lastReply(page)).slice(0, 140)}"`);
+    finish(ctx, `${what} never rendered${fallback ? ' (second question asked too)' : ''}${err ? ` (surface error: "${err.slice(0, 140)}")` : ''}; reply: "${(await lastReply(page)).slice(0, 140)}"`);
     return false;
   }
   await glideTo(page, target, 2500);
