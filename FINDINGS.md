@@ -33,6 +33,27 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - **Error:** `TS2353: Object literal may only specify known properties, and 'defaultWebMCPTools' does not exist in type 'CopilotKitConfig'.` (`@copilotkit/angular` 0.6.0 = npm latest; only `@copilotkit/core` 1.91.0 has the option). `ng serve` type-checks, so the app won't build with the snippet in it (kept verbatim in `frontend/doc-verbatim/webmcp/app.config.ts`).
 - **Result:** the page's "Expose one tool" path still works (probe 2026-12-07: the agent calls `searchOrders`); only the new "Expose every tool" path is blocked.
 
+### [Tool Call Rendering](https://docs.copilotkit.ai/angular/deepagents/generative-ui/tool-rendering)
+**#8 The weather card never shows a weather result: the handler fetches `/api/weather`, which the page never provides.**
+- **Doc:** `registerFrontendTool({ name: "getWeather", ..., component: WeatherCardComponent, handler: async ({ city }, { signal }) => { const response = await fetch(`/api/weather?city=${encodeURIComponent(city)}`, { signal }); return response.text(); } })` and "The weather card shows \"Loading weather for Paris\", then the city and the tool result."
+- **Result:** "What is the weather in Paris right now?": the weather card never reached "complete" (CI run 51054378506, 2026-12-22). No `/api/weather` route exists in an Angular app; `ng serve` answers the fetch with the app's `index.html`, so even a completed card would show HTML, not weather.
+
+### [A2UI](https://docs.copilotkit.ai/angular/deepagents/generative-ui/a2ui)
+**#9 No catalog can be built from the page: `productCatalog` is never defined, and the catalog snippet does not compile with zod 4.**
+- **Doc:** `provideCopilotKit({ runtimeUrl: "/api/copilotkit", a2ui: { catalog: productCatalog, recovery: {...} } })` and "A catalog is required: without one, A2UI stays off even when the runtime enables it". The catalog snippets use `dynamicString`, `AcmeBadge` and `PanelComponent`, none of them defined.
+- **Result:** "Show me a flight from SFO to JFK on United for $320 using one of your catalog components.": no A2UI surface renders; the agent answers in text ("United Airlines · SFO → JFK $320 · round trip ...") (CI run 51054378506, 2026-12-22).
+- **Error:** the `createAngularCatalog` snippet with `import { z } from "zod"` fails `ng serve` when zod 4 is installed: `TS2740: Type 'ZodObject<{ label: ZodString; }, $strip>' is missing the following properties from type 'ZodObject<any, UnknownKeysParam, ...>'` (`@copilotkit/angular` 0.7.0 ships its own zod 3.25.76). `zod/v3` from zod 4 fails too (TS2322). The page never says which zod to install. Snippets kept verbatim in `frontend/doc-verbatim/a2ui/`.
+
+### [MCP Apps](https://docs.copilotkit.ai/angular/deepagents/generative-ui/mcp-apps)
+**#10 Only `provideMCPApps()` is shown: no MCP server and no runtime config, so no app can come back.**
+- **Doc:** `providers: [provideCopilotKit({ runtimeUrl: "/api/copilotkit" }), provideMCPApps()]` and "MCP resource and tool requests travel through the selected AG-UI agent. The browser provider does not take a server URL."
+- **Result:** "Open an interactive app from your MCP server for me.": no MCP app renders; the agent answers in text ("I can’t open an app from an MCP server here—no MCP app-launch tool is available in this chat.") (CI run 51054378506, 2026-12-22). The page never says which MCP server to connect or where (the runtime's `mcpApps` option is not mentioned).
+
+### [Open Generative UI](https://docs.copilotkit.ai/angular/deepagents/generative-ui/open-generative-ui)
+**#11 No sandboxed UI renders: the agent answers in text.**
+- **Doc:** `provideCopilotKit({ runtimeUrl: "/api/copilotkit", openGenerativeUI: { sandboxFunctions: [setDashboardFilter] } })`, "Generated code runs in a sandboxed iframe". The page shows only this provider; nothing on the runtime or the agent.
+- **Result:** "Generate a small interactive UI right here in the chat: three buttons All, Open and Closed. Clicking one should set the dashboard filter.": no sandboxed iframe renders; the agent answers in text ("I can’t embed working stateful buttons in this chat, but here’s a small UI you can use: html ...") (CI run 51054378506, 2026-12-22).
+
 ### [Components and surfaces](https://docs.copilotkit.ai/deepagents/generative-ui/components)
 **#5 The "Try it" runtime (Angular tab) never answers: `server.ts` won't start under `tsx`, and every run fails with "chat() needs a threadId".**
 - **Doc:** step 2, Angular tab: "the runtime is a small Node server next to the app. Start it with `npx tsx server.ts`", with `factory: ({ input, abortController }) => { ... return chat({ adapter: openaiText("gpt-6-luna"), messages, systemPrompts: [...], tools, abortController }); }`.
@@ -59,9 +80,6 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - Headless Threads: the page never says the list needs a CopilotKit Intelligence runtime or where its key goes; `selectedThreadId` is never defined.
 - Frontend Tools: no imports; `BackgroundToolArgs` and `resolveGradient` are never defined.
 - Components as Tools: no imports and no host component.
-- Tool Call Rendering: the weather tool fetches `/api/weather`, which the page leaves to the reader.
-- A2UI: `catalog: productCatalog` (and `dynamicString`, `AcmeBadge`, `PanelComponent`) is never defined or imported.
-- MCP Apps: only `provideMCPApps()` is shown; the MCP server and the runtime `mcpApps` config are the reader's own.
 - MCP Apps, Open Generative UI: `runtimeUrl: "/api/copilotkit"` assumes a same-origin runtime the Angular setup doesn't have.
 - Human-in-the-loop: the page never says where `ApprovalToolsService` is provided.
 - WebMCP: `searchOrders` is never defined.

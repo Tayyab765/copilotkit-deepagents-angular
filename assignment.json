@@ -168,9 +168,14 @@
    "child": true,
    "docPath": "generative-ui/tool-rendering",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "links": []
+   "status": "❌",
+   "findings": [
+    8
+   ],
+   "links": [],
+   "notes": [
+    "Issue: the weather card never reaches \"complete\"; the handler fetches `/api/weather`, which the page never provides (CI run 51054378506, 2026-12-22; status set by the owner from the run, was ✅)."
+   ]
   },
   {
    "id": "a2ui",
@@ -180,9 +185,14 @@
    "child": true,
    "docPath": "generative-ui/a2ui",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "links": []
+   "status": "❌",
+   "findings": [
+    9
+   ],
+   "links": [],
+   "notes": [
+    "Issue: no A2UI surface renders, the agent answers in text; `productCatalog` is never defined, and without a catalog \"A2UI stays off\" (CI run 51054378506, 2026-12-22; status set by the owner from the run, was ✅)."
+   ]
   },
   {
    "id": "mcp-apps",
@@ -192,10 +202,12 @@
    "child": true,
    "docPath": "generative-ui/mcp-apps",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [
+    10
+   ],
    "notes": [
-    "Status set by the owner (not in the team doc)."
+    "Issue: no MCP app renders, the agent answers in text; the page never says which MCP server to connect or where (CI run 51054378506, 2026-12-22; status set by the owner from the run, was ✅)."
    ],
    "links": []
   },
@@ -207,10 +219,12 @@
    "child": true,
    "docPath": "generative-ui/open-generative-ui",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [
+    11
+   ],
    "notes": [
-    "Status set by the owner (not in the team doc)."
+    "Issue: no sandboxed UI renders, the agent answers in text (CI run 51054378506, 2026-12-22; status set by the owner from the run, was ✅)."
    ],
    "links": []
   },
