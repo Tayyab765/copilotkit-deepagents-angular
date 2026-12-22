@@ -364,7 +364,8 @@ export const PAGES = definePages([
     endLine: 15,
     extraTabs: [{ filePath: 'frontend-genui/src/app/pages/components/app.ts', startLine: 1, endLine: 11 }, { filePath: 'frontend-genui/deepagents-server.ts', startLine: 1, endLine: 68 }, { ...AGENT, endLine: 18 }, { filePath: 'frontend-genui/src/styles.css', startLine: 1, endLine: 6 }],
     prompt: 'Compare the Starter, Team, and Enterprise plans in a table',
-    prompts: ['Compare the Starter, Team, and Enterprise plans in a table', 'Compare the Basic, Pro, and Premium plans in a table'], // [1]: asked only when the first renders nothing
+    // The doc's step prompt verbatim; if the agent asks which product first, the reader answers it with the plans' data.
+    prompts: ['Compare the Starter, Team, and Enterprise plans in a table', 'Any example plans are fine: Starter $9/month, 1 user, email support; Team $29/month, 10 users, priority support; Enterprise $99/month, unlimited users, dedicated support. Render it as a table with generative UI.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -378,8 +379,9 @@ export const PAGES = definePages([
     startLine: 1,
     endLine: 26,
     extraTabs: [{ filePath: 'frontend-genui/src/app/pages/surfaces/app.config.ts', startLine: 1, endLine: 21 }, { filePath: 'frontend-genui/src/app/pages/catalogs/shop-ui.ts', startLine: 1, endLine: 61 }, { filePath: 'frontend-genui/src/app/pages/surfaces/product-row.component.ts', startLine: 1, endLine: 21 }, { filePath: 'frontend-genui/src/app/pages/surfaces/app.ts', startLine: 1, endLine: 26 }],
-    prompt: 'Show me three cheap running shoes in the featured row: Road Lite $49, Trail Dash $59, Daily Pace $39 (image https://picsum.photos/seed/shoe/200).',
-    prompts: ['Show me three cheap running shoes in the featured row: Road Lite $49, Trail Dash $59, Daily Pace $39 (image https://picsum.photos/seed/shoe/200).', 'Show me two hiking boots in the featured row: SummitPro $129, RidgeLite $99 (image https://picsum.photos/seed/boot/200).'], // [1]: asked only when the first renders nothing
+    prompt: 'Show me cheap running shoes',
+    // The doc's prompt verbatim; the agent has no product source, so the reader gives the products.
+    prompts: ['Show me cheap running shoes', 'Use these example products in the featured row: Road Lite $49, Trail Dash $59, Daily Pace $39 (imageUrl https://picsum.photos/seed/shoe/200).'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -393,8 +395,8 @@ export const PAGES = definePages([
     startLine: 1,
     endLine: 61,
     extraTabs: [{ filePath: 'frontend-genui/src/app/pages/catalogs/app.config.ts', startLine: 1, endLine: 13 }, { filePath: 'frontend-genui/deepagents-server.ts', startLine: 1, endLine: 68 }, { ...AGENT, endLine: 18 }],
-    prompt: 'Show these running shoes as product cards in a product grid: Road Lite $49, Trail Dash $59, Daily Pace $39 (image https://picsum.photos/seed/shoe/200).',
-    prompts: ['Show these running shoes as product cards in a product grid: Road Lite $49, Trail Dash $59, Daily Pace $39 (image https://picsum.photos/seed/shoe/200).', 'Show these hiking boots as product cards in a product grid: SummitPro $129, RidgeLite $99 (image https://picsum.photos/seed/boot/200).'], // [1]: asked only when the first renders nothing
+    prompt: 'Show these running shoes as product cards in a product grid: Road Lite $49, Trail Dash $59, Daily Pace $39 (imageUrl https://picsum.photos/seed/shoe/200).',
+    prompts: ['Show these running shoes as product cards in a product grid: Road Lite $49, Trail Dash $59, Daily Pace $39 (imageUrl https://picsum.photos/seed/shoe/200).', 'Render them as ProductCard components in a ProductGrid, no questions: Road Lite $49, Trail Dash $59, Daily Pace $39 (imageUrl https://picsum.photos/seed/shoe/200).'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -409,7 +411,7 @@ export const PAGES = definePages([
     endLine: 12,
     extraTabs: [{ filePath: 'frontend-genui/deepagents-server.ts', startLine: 1, endLine: 68 }, { ...AGENT, endLine: 18 }],
     prompt: 'Compare the Starter ($9/month, 1 user), Team ($29/month, 10 users), and Enterprise ($99/month, unlimited users) plans in a table',
-    prompts: ['Compare the Starter ($9/month, 1 user), Team ($29/month, 10 users), and Enterprise ($99/month, unlimited users) plans in a table', 'Compare the Basic ($15/month, 2 users), Pro ($45/month, 8 users), and Premium ($120/month, 30 users) plans in a table'], // [1]: asked only when the first renders nothing
+    prompts: ['Compare the Starter ($9/month, 1 user), Team ($29/month, 10 users), and Enterprise ($99/month, unlimited users) plans in a table', 'Render it as a table with generative UI, no questions: Starter $9/month 1 user, Team $29/month 10 users, Enterprise $99/month unlimited users.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -424,7 +426,7 @@ export const PAGES = definePages([
     endLine: 34,
     extraTabs: [{ filePath: 'frontend-genui/src/app/pages/state-and-actions/product-card.component.ts', startLine: 1, endLine: 34 }, { filePath: 'frontend-genui/src/app/pages/state-and-actions/cart-state.component.ts', startLine: 1, endLine: 15 }, { filePath: 'frontend-genui/src/app/pages/state-and-actions/cart-actions.component.ts', startLine: 1, endLine: 18 }, { filePath: 'frontend-genui/src/app/pages/state-and-actions/cart.store.ts', startLine: 1, endLine: 17 }],
     prompt: 'Show me a product card for the Trail Runner shoe, product id trail-runner.',
-    prompts: ['Show me a product card for the Trail Runner shoe, product id trail-runner.', 'Show me a product card for the Summit Hiker boot, product id summit-hiker.'], // [1]: asked only when the first renders nothing
+    prompts: ['Show me a product card for the Trail Runner shoe, product id trail-runner.', 'Render it as a ProductCard now, no questions: name Trail Runner, productId trail-runner, inCart 0.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -439,7 +441,7 @@ export const PAGES = definePages([
     endLine: 20,
     extraTabs: [{ filePath: 'frontend-genui/deepagents-server.ts', startLine: 1, endLine: 68 }],
     prompt: 'Show a card with a one-line pitch for our Pro plan ($29/month) and an Upgrade button.',
-    prompts: ['Show a card with a one-line pitch for our Pro plan ($29/month) and an Upgrade button.', 'Show a card with a one-line pitch for our Team plan ($49/month) and a Subscribe button.'], // [1]: asked only when the first renders nothing
+    prompts: ['Show a card with a one-line pitch for our Pro plan ($29/month) and an Upgrade button.', 'Render it with generative UI, no questions: a card titled Pro plan, the text "Everything you need for $29/month", and a primary button labelled Upgrade.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -453,8 +455,9 @@ export const PAGES = definePages([
     startLine: 1,
     endLine: 14,
     extraTabs: [{ filePath: 'frontend-genui/deepagents-server.ts', startLine: 1, endLine: 68 }, { ...AGENT, endLine: 18 }],
-    prompt: 'Compare the Starter ($9/month, 1 user), Team ($29/month, 10 users), and Enterprise ($99/month, unlimited users) plans in a table',
-    prompts: ['Compare the Starter ($9/month, 1 user), Team ($29/month, 10 users), and Enterprise ($99/month, unlimited users) plans in a table', 'Compare the Basic ($15/month, 2 users), Pro ($45/month, 8 users), and Premium ($120/month, 30 users) plans in a table'], // [1]: asked only when the first renders nothing
+    prompt: 'Compare the Starter, Team, and Enterprise plans in a table',
+    // The doc's prompt verbatim (as on Components); if the agent asks which product first, the reader answers it with the plans' data.
+    prompts: ['Compare the Starter, Team, and Enterprise plans in a table', 'Any example plans are fine: Starter $9/month, 1 user, email support; Team $29/month, 10 users, priority support; Enterprise $99/month, unlimited users, dedicated support. Render it as a table with generative UI.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -469,7 +472,7 @@ export const PAGES = definePages([
     endLine: 12,
     extraTabs: [{ filePath: 'frontend-genui/deepagents-server.ts', startLine: 1, endLine: 68 }, { ...AGENT, endLine: 18 }],
     prompt: 'Give me a plan estimator I can play with: a slider for the number of seats at $29 per seat per month, and the monthly price.',
-    prompts: ['Give me a plan estimator I can play with: a slider for the number of seats at $29 per seat per month, and the monthly price.', 'Give me a storage estimator I can play with: a slider for the gigabytes of storage at $0.10 per GB per month, and the monthly price.'], // [1]: asked only when the first renders nothing
+    prompts: ['Give me a plan estimator I can play with: a slider for the number of seats at $29 per seat per month, and the monthly price.', 'Render it with generative UI, no questions: a slider for seats from 1 to 50 (start at 5) and the monthly price at $29 per seat.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
@@ -484,7 +487,7 @@ export const PAGES = definePages([
     endLine: 21,
     extraTabs: [{ filePath: 'frontend-genui/src/app/pages/from-a2ui/app.config.ts', startLine: 1, endLine: 13 }, { filePath: 'frontend-genui/src/app/pages/from-a2ui/flight-components.ts', startLine: 1, endLine: 15 }],
     prompt: 'Show my flight from SFO (San Francisco) to JFK (New York) with Airport components and an Arrow between them.',
-    prompts: ['Show my flight from SFO (San Francisco) to JFK (New York) with Airport components and an Arrow between them.', 'Show my flight from LAX (Los Angeles) to ORD (Chicago) with Airport components and an Arrow between them.'], // [1]: asked only when the first renders nothing
+    prompts: ['Show my flight from SFO (San Francisco) to JFK (New York) with Airport components and an Arrow between them.', 'Render it now, no questions: an Airport with code SFO and city San Francisco, an Arrow, then an Airport with code JFK and city New York.'], // [1]: asked only when the first renders nothing
     timeouts: { replyStartMs: 120_000, replyStreamMs: 120_000 },
     waitAfterPromptMs: 3000,
   },
