@@ -185,13 +185,11 @@
    "child": true,
    "docPath": "generative-ui/a2ui",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    9
-   ],
+   "status": "✅",
+   "findings": [],
    "links": [],
    "notes": [
-    "Issue: no A2UI surface renders, the agent answers in text; `productCatalog` is never defined, and without a catalog \"A2UI stays off\" (CI run 51054378506, 2026-12-22; status set by the owner from the run, was ✅)."
+    "Now working (probe 2026-12-22, two runs): the catalog is the page's createAngularCatalog snippet with ADDED AcmeBadge / PanelComponent / productCatalog, on the root provider, imported from the zod 3 copy @copilotkit/angular ships (the app runs zod 4). Was ❌ #9 (CI run 51054378506)."
    ]
   },
   {

@@ -5,6 +5,7 @@ import {
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideCopilotKit } from '@copilotkit/angular';
+import { productCatalog } from './features/a2ui/a2ui-catalog'; // ADDED: the A2UI page's provider passes productCatalog and never says where it comes from
 
 import { routes } from './app.routes';
 
@@ -19,10 +20,9 @@ import { routes } from './app.routes';
  * The `HttpAgent` binding that reaches the agent server's AG-UI endpoint lives
  * server-side in frontend/server.ts.
  *
- * `a2ui.recovery` and `openGenerativeUI.sandboxFunctions` are the A2UI and
- * generative-UI guide options. No `a2ui.catalog` is set yet — supplying one is
- * what actually registers the render_a2ui renderer, so A2UI stays inert until
- * a catalog is added.
+ * `a2ui` is the A2UI page's provider snippet (catalog + recovery). It sits on the
+ * root provider because CopilotKit is a root service: a `provideCopilotKit` on a
+ * route only adds a config the root service never reads.
  */
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -37,6 +37,7 @@ export const appConfig: ApplicationConfig = {
       runtimeUrl: 'http://localhost:8630/api/copilotkit', // CHANGED: doc says :8200, runtime runs on 8630 (harness port)
       // a2ui : recover incomplete streams start
       a2ui: {
+        catalog: productCatalog,
         recovery: { showAfterMs: 2_000, showAfterAttempts: 2 },
       },
       // a2ui : recover incomplete streams end

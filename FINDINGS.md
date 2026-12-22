@@ -38,12 +38,6 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - **Doc:** `registerFrontendTool({ name: "getWeather", ..., component: WeatherCardComponent, handler: async ({ city }, { signal }) => { const response = await fetch(`/api/weather?city=${encodeURIComponent(city)}`, { signal }); return response.text(); } })` and "The weather card shows \"Loading weather for Paris\", then the city and the tool result."
 - **Result:** "What is the weather in Paris right now?": the weather card never reached "complete" (CI run 51054378506, 2026-12-22). No `/api/weather` route exists in an Angular app; `ng serve` answers the fetch with the app's `index.html`, so even a completed card would show HTML, not weather.
 
-### [A2UI](https://docs.copilotkit.ai/angular/deepagents/generative-ui/a2ui)
-**#9 No catalog can be built from the page: `productCatalog` is never defined, and the catalog snippet does not compile with zod 4.**
-- **Doc:** `provideCopilotKit({ runtimeUrl: "/api/copilotkit", a2ui: { catalog: productCatalog, recovery: {...} } })` and "A catalog is required: without one, A2UI stays off even when the runtime enables it". The catalog snippets use `dynamicString`, `AcmeBadge` and `PanelComponent`, none of them defined.
-- **Result:** "Show me a flight from SFO to JFK on United for $320 using one of your catalog components.": no A2UI surface renders; the agent answers in text ("United Airlines · SFO → JFK $320 · round trip ...") (CI run 51054378506, 2026-12-22).
-- **Error:** the `createAngularCatalog` snippet with `import { z } from "zod"` fails `ng serve` when zod 4 is installed: `TS2740: Type 'ZodObject<{ label: ZodString; }, $strip>' is missing the following properties from type 'ZodObject<any, UnknownKeysParam, ...>'` (`@copilotkit/angular` 0.7.0 ships its own zod 3.25.76). `zod/v3` from zod 4 fails too (TS2322). The page never says which zod to install. Snippets kept verbatim in `frontend/doc-verbatim/a2ui/`.
-
 ### [MCP Apps](https://docs.copilotkit.ai/angular/deepagents/generative-ui/mcp-apps)
 **#10 Only `provideMCPApps()` is shown: no MCP server and no runtime config, so no app can come back.**
 - **Doc:** `providers: [provideCopilotKit({ runtimeUrl: "/api/copilotkit" }), provideMCPApps()]` and "MCP resource and tool requests travel through the selected AG-UI agent. The browser provider does not take a server URL."
@@ -80,6 +74,7 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.85.0 (`@copilotkit/c
 - Headless Threads: the page never says the list needs a CopilotKit Intelligence runtime or where its key goes; `selectedThreadId` is never defined.
 - Frontend Tools: no imports; `BackgroundToolArgs` and `resolveGradient` are never defined.
 - Components as Tools: no imports and no host component.
+- A2UI: `productCatalog`, `AcmeBadge`, `PanelComponent` and `dynamicString` are never defined or imported (harness: `ADDED:` stand-ins). The catalog types are zod 3: with zod 4 installed, `import { z } from "zod"` fails `ng serve` (`TS2740`, and `zod/v3` gives `TS2322`), and the page never says which zod to use; the quickstart never installs zod, so a reader gets the zod 3 that `@copilotkit/angular` brings.
 - MCP Apps, Open Generative UI: `runtimeUrl: "/api/copilotkit"` assumes a same-origin runtime the Angular setup doesn't have.
 - Human-in-the-loop: the page never says where `ApprovalToolsService` is provided.
 - WebMCP: `searchOrders` is never defined.
